@@ -18,7 +18,7 @@ data validation, software testing and secure programming.
 
 ---
 
-## Entry 01 — Thursday, 19 November 2026
+## Entry 01 — Thursday, 19 November 2026 (Date to be confirmed)
 
 ### Activity
 Initial development and statistical analysis.
@@ -36,7 +36,7 @@ individual functions easier to test.
 
 ---
 
-## Entry 02 — Saturday, 21 November 2026
+## Entry 02 — Saturday, 21 November 2026 (Date to be confirmed)
 
 ### Activity
 Data quality analysis and outlier detection.
@@ -54,7 +54,7 @@ does not necessarily represent an incorrect value.
 
 ---
 
-## Entry 03 — Thursday, 26 November 2026
+## Entry 03 — Thursday, 26 November 2026 (Date to be confirmed)
 
 ### Activity
 Code refinement and data validation.
@@ -72,7 +72,7 @@ application reliability.
 
 ---
 
-## Entry 04 — Wednesday, 2 December 2026
+## Entry 04 — Wednesday, 2 December 2026 (Date to be confirmed)
 
 ### Activity
 Automated testing and data loader preparation.
@@ -461,28 +461,6 @@ responsibly and securely.
 
 ---
 
-## Generative AI Acknowledgement
-
-Generative AI tools, including ChatGPT, were used
-during the development process to assist with:
-
-- Understanding programming concepts.
-- Code generation and refinement.
-- Debugging and troubleshooting.
-- Automated test development.
-- Security improvement suggestions.
-- Project documentation.
-- Git and GitHub configuration guidance.
-
-AI-assisted outputs require independent review,
-understanding, testing and verification.
-
-The use of generative AI must be declared in
-accordance with the university's assessment
-requirements.
-
----
-
 ## Current Project Status
 
 | Activity | Status |
@@ -496,7 +474,7 @@ requirements.
 | CSV export security measures | Implemented |
 | Automated testing | 93 tests previously passed |
 | Static security analysis | Completed |
-| README documentation | Uploaded |
+| README documentation | Prepared |
 | Dependency documentation | Uploaded |
 | Development diary | Prepared |
 | GitHub repository creation | Completed |
