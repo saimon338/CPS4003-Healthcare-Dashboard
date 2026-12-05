@@ -1,5 +1,8 @@
 # HealthScope — Interactive Healthcare Dashboard
 
+An interactive Python application for healthcare
+data analysis, visualisation and data quality monitoring.
+
 ## Project Information
 
 | Information | Details |
@@ -12,6 +15,25 @@
 | Submission Deadline | 11 December 2026 |
 | Programming Language | Python 3.12.10 |
 | Development Environment | PyCharm |
+| Last Updated | Friday, 4 December 2026 |
+
+## Project Summary
+
+| Metric | Result |
+|---|---|
+| Healthcare records | 499 |
+| Data validation success rate | 100% |
+| Dataset fields | 15 |
+| Dashboard sections | 4 |
+| Interactive charts | 4 |
+| Automated tests | 93 |
+| Automated tests passed | 93 |
+| Automated test success rate | 100% |
+| Final test execution time | 0.060 seconds |
+| Manual verification | Checklist completed |
+| Bandit security findings | 0 |
+
+---
 
 ## 1. Project Overview
 
@@ -23,23 +45,29 @@ The application provides a user-friendly interface for
 exploring, analysing and visualising healthcare records.
 
 It demonstrates modular programming, data validation,
-statistical analysis, graphical user interface development,
+statistical analysis, graphical interface development,
 automated testing and defensive programming techniques.
 
-The project uses synthetic healthcare data for educational
-purposes.
+The project uses synthetic healthcare data for
+educational purposes.
+
+---
 
 ## 2. Project Objectives
 
 - Develop a functional and interactive healthcare dashboard.
 - Implement reliable CSV data loading and validation.
 - Perform descriptive statistical analysis.
+- Perform intermediate healthcare statistical analysis.
 - Provide interactive healthcare data visualisations.
 - Implement patient searching and combined filtering.
 - Identify potential data quality issues.
 - Support secure CSV data exporting.
 - Demonstrate systematic software testing.
 - Maintain clear and organised project documentation.
+- Use Git and GitHub for version control.
+
+---
 
 ## 3. Key Features
 
@@ -49,7 +77,7 @@ purposes.
 - Average patient age.
 - Average hospital stay.
 - Total healthcare billing.
-- Summary statistics.
+- Statistical summary cards.
 
 ### Patient Records
 
@@ -104,6 +132,8 @@ purposes.
 - Export file extension validation.
 - Defensive record selection checks.
 
+---
+
 ## 4. Technologies Used
 
 | Technology | Purpose |
@@ -119,6 +149,8 @@ purposes.
 | PyCharm | Development environment |
 | Git | Version control |
 | GitHub | Repository management |
+
+---
 
 ## 5. Project Structure
 
@@ -145,27 +177,25 @@ purposes.
 
 ### File Responsibilities
 
-- dashboard.py: Graphical interface, interactive charts,
-  filtering and CSV export functionality.
+| File | Responsibility |
+|---|---|
+| dashboard.py | Graphical interface, charts, filters and CSV export |
+| analysis.py | Statistical calculations and data quality analysis |
+| data_loader.py | CSV loading, validation and data conversion |
+| healthcare_dataset.csv | Local healthcare dataset |
+| requirements.txt | External Python dependencies |
+| README.md | Project documentation |
+| DEVELOPMENT_LOG.md | Development activities and reflections |
+| security_report.txt | Recorded Bandit security analysis |
+| tests/ | Automated software tests |
+| .gitignore | Version control exclusion rules |
+| .gitattributes | Git file handling configuration |
 
-- analysis.py: Statistical calculations and healthcare
-  data quality analysis.
+The healthcare dataset is required locally but is
+excluded from the GitHub repository pending
+distribution permission.
 
-- data_loader.py: CSV loading, validation and conversion
-  of healthcare records.
-
-- tests/: Automated unit, integration and security tests.
-
-- requirements.txt: External Python dependencies.
-
-- DEVELOPMENT_LOG.md: Dated development activities,
-  technical improvements and reflections.
-
-- security_report.txt: Recorded Bandit security analysis.
-
-- .gitignore: Files excluded from version control.
-
-- .gitattributes: Git file handling configuration.
+---
 
 ## 6. Installation and Setup
 
@@ -176,19 +206,35 @@ purposes.
 - Tkinter support.
 - Access to the authorised healthcare dataset.
 
-### Install Dependencies
+### Clone the Repository
 
-Open a terminal inside the project directory and run:
+Authorised users with repository access can run:
+
+    git clone https://github.com/saimon338/CPS4003-Healthcare-Dashboard.git
+
+### Open the Project Directory
+
+    cd CPS4003-Healthcare-Dashboard
+
+### Create a Virtual Environment
+
+    python -m venv .venv
+
+### Activate the Virtual Environment on Windows
+
+    .\.venv\Scripts\Activate.ps1
+
+### Install Dependencies
 
     python -m pip install -r requirements.txt
 
 ### Dataset Setup
 
-Place the authorised healthcare_dataset.csv file in
-the main project directory.
+Place the authorised healthcare_dataset.csv file
+in the main project directory.
 
-The dataset is excluded from Git version control as
-a precaution against unauthorised distribution.
+The dataset is excluded from Git version control
+as a precaution against unauthorised distribution.
 
 Users must obtain the dataset through an authorised
 source before running the application.
@@ -198,6 +244,8 @@ source before running the application.
     python dashboard.py
 
 The HealthScope graphical dashboard should open.
+
+---
 
 ## 7. Dataset Information
 
@@ -239,11 +287,54 @@ The dataset contains 15 healthcare-related fields:
 | Total billing | £12,481,078.27 |
 | Average billing | £25,012.18 |
 | Median billing | £24,870.10 |
+| Minimum billing | -£502.51 |
+| Maximum billing | £51,587.94 |
 | Average hospital stay | 15.90 days |
 | Average billing per day | £2,618.28 |
 
+### Medical Condition Distribution
+
+| Medical Condition | Records |
+|---|---:|
+| Arthritis | 75 |
+| Asthma | 83 |
+| Cancer | 85 |
+| Diabetes | 91 |
+| Hypertension | 85 |
+| Obesity | 80 |
+| Total | 499 |
+
+### Admission Type Distribution
+
+| Admission Type | Records |
+|---|---:|
+| Elective | 200 |
+| Emergency | 140 |
+| Urgent | 159 |
+| Total | 499 |
+
+### Test Result Distribution
+
+| Test Result | Records |
+|---|---:|
+| Normal | 171 |
+| Abnormal | 172 |
+| Inconclusive | 156 |
+| Total | 499 |
+
+### Recorded Data Quality Findings
+
+| Data Quality Category | Findings |
+|---|---:|
+| Negative billing | 1 |
+| Invalid hospital stay | 0 |
+| Zero-day hospital stay | 0 |
+| Billing outlier | 0 |
+
 These results relate to the dataset used during
 development and may change if the dataset is replaced.
+
+---
 
 ## 8. Automated Testing
 
@@ -251,35 +342,95 @@ The project uses Python's unittest framework to
 evaluate statistical calculations, data validation,
 CSV integration and dashboard security functionality.
 
-### Test Coverage
+### Automated Test Distribution
 
-| Test Category | Number of Tests |
-|---|---:|
-| Statistical analysis | 18 |
-| Data quality analysis | 8 |
-| Data loader validation | 37 |
-| CSV integration | 15 |
-| Dashboard security | 15 |
-| Total | 93 |
+| Test Category | Passed | Failed |
+|---|---:|---:|
+| Statistical analysis | 18 | 0 |
+| CSV integration | 15 | 0 |
+| Dashboard security | 15 | 0 |
+| Data loader validation | 37 | 0 |
+| Data quality analysis | 8 | 0 |
+| Total | 93 | 0 |
 
-### Recorded Test Results
+### Final Regression Test Results
 
-- Total tests executed: 93
-- Successful tests: 93
-- Failed tests: 0
-- Recorded execution time: 0.053 seconds
+Date: Friday, 4 December 2026
 
-These results represent a recorded development test
-execution. Tests should be rerun after any code changes.
+| Metric | Result |
+|---|---|
+| Total tests executed | 93 |
+| Successful tests | 93 |
+| Failed tests | 0 |
+| Errors | 0 |
+| Success rate | 100% |
+| Execution time | 0.060 seconds |
+| Final result | OK |
 
 ### Run Automated Tests
 
     python -m unittest discover -s tests -p "test_*.py" -v
 
-## 9. Static Security Analysis
+### Recorded Terminal Output
+
+    ----------------------------------------------------------------------
+    Ran 93 tests in 0.060s
+
+    OK
+
+All 93 automated tests passed during the recorded
+final regression test execution.
+
+Tests should be rerun whenever application code
+is modified.
+
+---
+
+## 9. Manual Graphical Interface Verification
+
+Manual verification was undertaken to complement
+automated testing.
+
+The verification checklist included 16 items
+covering the following areas:
+
+- Dashboard overview.
+- Statistical summary cards.
+- Patient and doctor searching.
+- Individual and combined filters.
+- Filter resetting.
+- Individual patient record details.
+- Table scrollbars.
+- Analytical charts.
+- Interactive analytics filtering.
+- Chart navigation and zoom.
+- Data quality warnings.
+- CSV export.
+- Original dataset overwrite protection.
+- Application closure.
+
+The manual verification checklist was completed
+on Friday, 4 December 2026.
+
+Automated and manual testing serve complementary
+purposes and do not guarantee that the application
+is entirely free from defects.
+
+---
+
+## 10. Static Security Analysis
 
 Bandit was used to identify common Python security
 issues within the main application modules.
+
+### Security Analysis Information
+
+| Information | Details |
+|---|---|
+| Tool | Bandit |
+| Version | 1.9.4 |
+| Recorded scan date | 3 December 2026 |
+| Files analysed | dashboard.py, analysis.py, data_loader.py |
 
 ### Recorded Security Results
 
@@ -299,13 +450,17 @@ issues within the main application modules.
 
     python -m bandit dashboard.py analysis.py data_loader.py -f txt -o security_report.txt
 
-The recorded security analysis is available in
-security_report.txt.
+The recorded security analysis is available in:
+
+    security_report.txt
 
 A successful static security scan does not guarantee
-that an application is completely free from vulnerabilities.
+that an application is completely free from
+security vulnerabilities.
 
-## 10. Software Design Principles
+---
+
+## 11. Software Design Principles
 
 The project incorporates the following programming
 and software development principles:
@@ -320,12 +475,38 @@ and software development principles:
 - Readable variable and function names.
 - Automated regression testing.
 - Maintainable documentation.
+- Version control.
 
 Separating the graphical interface, statistical
 analysis and data loading functionality improves
 maintainability and supports independent testing.
 
-## 11. Ethical Considerations
+### Application Architecture
+
+    Healthcare CSV Dataset
+             |
+             v
+       data_loader.py
+             |
+             v
+        Validated Data
+             |
+             v
+         analysis.py
+             |
+             v
+        dashboard.py
+             |
+             v
+    Interactive Healthcare Dashboard
+
+The dashboard coordinates data loading, analytical
+functions, graphical presentation, filtering and
+CSV export functionality.
+
+---
+
+## 12. Ethical Considerations
 
 HealthScope is intended exclusively for educational
 and demonstration purposes.
@@ -344,7 +525,9 @@ GitHub or distributed without appropriate authorisation.
 Exported healthcare information should be handled
 responsibly and securely.
 
-## 12. Current Limitations
+---
+
+## 13. Current Limitations
 
 - The application uses a local CSV dataset.
 - Real-time healthcare database integration is unavailable.
@@ -354,8 +537,11 @@ responsibly and securely.
   interface interaction.
 - Static security analysis cannot identify every
   possible security vulnerability.
+- Dataset distribution requires appropriate permission.
 
-## 13. Potential Future Improvements
+---
+
+## 14. Potential Future Improvements
 
 - Database integration.
 - Additional statistical visualisations.
@@ -364,26 +550,65 @@ responsibly and securely.
 - Additional graphical interface testing.
 - Role-based access controls for authorised users.
 - Enhanced audit logging.
+- Additional performance testing with larger datasets.
 
-## 14. Development Diary and Version Control
+---
 
-Development activities, technical challenges, solutions,
-testing outcomes and reflections are documented in:
+## 15. Development Diary and Version Control
+
+Development activities, technical challenges,
+solutions, testing outcomes and reflections
+are documented in:
 
     DEVELOPMENT_LOG.md
 
 Git commits record the actual dates of repository
-changes. Earlier local development activities are
-documented retrospectively in the development diary.
+changes.
+
+Earlier local development activities are documented
+retrospectively in the development diary.
 
 ### GitHub Repository
 
 https://github.com/saimon338/CPS4003-Healthcare-Dashboard
 
+### Repository Information
+
+| Information | Details |
+|---|---|
+| Repository name | CPS4003-Healthcare-Dashboard |
+| Platform | GitHub |
+| Visibility | Private |
+| Main branch | main |
+
 The repository is private to protect academic work
 and prevent unauthorised distribution.
 
-## 15. Author
+---
+
+## 16. Project Status
+
+| Development Activity | Status |
+|---|---|
+| Data loading and validation | Implemented |
+| Statistical analysis | Implemented |
+| Interactive graphical dashboard | Implemented |
+| Patient searching and filtering | Implemented |
+| Interactive charts | Implemented |
+| Data quality monitoring | Implemented |
+| CSV export | Implemented |
+| Security measures | Implemented |
+| Automated testing | Completed |
+| Final regression testing | 93/93 passed |
+| Manual verification | Checklist completed |
+| Static security analysis | Completed |
+| GitHub repository | Created and uploaded |
+| Assessment report | Pending |
+| Final assessment submission | Pending |
+
+---
+
+## 17. Author
 
 Saimon Bhuiyan
 
