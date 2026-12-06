@@ -25,3 +25,6 @@ build/
 dist/
 *.egg-info/
 healthcare_dataset.csv
+test_chart.png
+
+test_chart.png

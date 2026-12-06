@@ -1,4 +1,4 @@
-# HealthScope – Healthcare Analytics Dashboard
+# HealthScope - Healthcare Analytics Dashboard
 
 ## 1. Project Information
 
@@ -11,653 +11,464 @@
 | Module Code | CPS4003 |
 | Module Title | Programming Principles and Techniques |
 | Assessment | Assessment 2 |
-| Project | HealthScope – Healthcare Analytics Dashboard |
+| Project | HealthScope - Healthcare Analytics Dashboard |
 | Programming Language | Python 3.12.10 |
 | Development Environment | PyCharm |
 | Submission Deadline | Friday, 11 December 2026 |
 
 ## 2. Project Overview
 
-HealthScope is a desktop-based healthcare analytics application
-designed to process, analyse and visualise healthcare records
-from a structured CSV dataset.
+HealthScope is a desktop application developed to make healthcare data easier to understand, analyse and explore.
 
-The application provides an interactive graphical interface
-through which users can explore patient information, examine
-healthcare statistics, identify data quality issues and export
-filtered records.
+The application provides an interactive graphical interface where users can search patient records, apply filters, view statistical summaries, explore charts and identify potential data quality issues.
 
-The project demonstrates practical applications of Python
-programming, modular software development, statistical
-analysis, data validation, graphical user interface design,
-software testing and secure data handling.
+The main aim of this project was to apply fundamental programming principles to a practical data analysis problem while developing an application that is organised, reliable and easy to use.
 
 ## 3. Project Objectives
 
-- Load and validate structured healthcare records.
-- Handle missing, malformed and invalid data appropriately.
-- Calculate descriptive healthcare statistics.
-- Provide interactive patient and doctor search facilities.
-- Support multiple simultaneous filtering conditions.
-- Present healthcare information through interactive charts.
-- Identify potential data quality issues.
-- Export filtered healthcare records securely.
-- Protect the original dataset from accidental modification.
-- Maintain readable, modular and maintainable source code.
-- Evaluate software reliability through systematic testing.
+- Load and validate healthcare records from a CSV file.
+- Calculate meaningful healthcare statistics.
+- Provide interactive patient and doctor searching.
+- Allow users to combine multiple filters.
+- Present healthcare information through charts.
+- Identify unusual or potentially problematic records.
+- Export filtered records and analytical charts.
+- Protect the original healthcare dataset.
+- Maintain readable, modular and testable source code.
 
-## 4. Main Application Features
+## 4. Technologies Used
 
-### 4.1 Overview Dashboard
+| Technology | Purpose |
+|---|---|
+| Python 3.12.10 | Application development |
+| Tkinter | Graphical user interface |
+| Matplotlib | Data visualisation |
+| CSV | Data loading and exporting |
+| Statistics | Statistical calculations |
+| Datetime | Date processing |
+| Unittest | Automated testing |
+| Bandit | Static security analysis |
+| Git | Version control |
+| GitHub | Repository management |
+| PyCharm | Development environment |
+| PowerShell | Independent file verification |
 
-The overview dashboard presents key healthcare indicators:
+## 5. Project Structure
 
-- Total patient records.
-- Average patient age.
-- Average hospital stay.
-- Total healthcare billing.
+    CPS4003_Healthcare_Dashboard/
+    |
+    |-- analysis.py
+    |-- dashboard.py
+    |-- data_loader.py
+    |-- main.py
+    |-- healthcare_dataset.csv
+    |-- requirements.txt
+    |-- README.md
+    |-- DEVELOPMENT_LOG.md
+    |-- security_report.txt
+    |-- .gitignore
+    |-- .gitattributes
+    |
+    |-- tests/
+        |-- test_analysis.py
+        |-- test_csv_integration.py
+        |-- test_dashboard.py
+        |-- test_data_loader.py
+        |-- test_data_quality.py
 
-The interface provides straightforward navigation between
-the main application sections.
+Temporary testing files, backups and virtual environment files are not intended to form part of the final software submission.
 
-### 4.2 Patient Records
+## 6. System Architecture
 
-The patient management interface supports:
+The application is divided into three main modules.
 
-- Case-insensitive patient name searching.
-- Case-insensitive doctor name searching.
-- Medical condition filtering.
-- Admission type filtering.
-- Test result filtering.
-- Combined filtering.
-- Filter reset functionality.
-- Dynamic record counts.
-- Sequential record numbering.
-- Horizontal and vertical scrolling.
-- Detailed patient information through a separate window.
-- CSV export of filtered records.
+### data_loader.py
 
-### 4.3 Statistical Analysis
+Responsible for loading, validating and converting healthcare records into suitable Python data structures.
 
-The analytical component calculates:
+### analysis.py
+
+Responsible for statistical calculations, healthcare comparisons, admission trends and data quality monitoring.
+
+### dashboard.py
+
+Responsible for the graphical interface, searching, filtering, chart generation and export functionality.
+
+Separating these responsibilities makes the application easier to maintain and allows analytical functions to be tested independently of the graphical interface.
+
+## 7. Main Application Features
+
+### Overview
+
+The Overview page provides a summary of the healthcare dataset, including:
 
 - Total healthcare records.
-- Minimum, maximum, mean and median patient age.
-- Medical condition frequencies.
-- Admission type frequencies.
-- Test result frequencies.
-- Total, average and median billing.
-- Minimum and maximum billing.
-- Hospital length-of-stay statistics.
-- Billing per hospital day.
-- Monthly admission trends.
-- Billing comparisons between medical conditions.
-- Length-of-stay comparisons between categories.
+- Average patient age.
+- Average hospital stay.
+- Total billing amount.
 
-### 4.4 Interactive Data Visualisation
+### Patient Explorer
 
-The analytics interface contains four principal charts:
+The Patient Explorer allows users to:
 
-1. Medical condition distribution.
+- Search by patient or doctor name.
+- Filter by medical condition.
+- Filter by admission type.
+- Filter by test result.
+- Combine multiple filters.
+- Reset filtering selections.
+- View individual patient details.
+- Navigate records using scrollbars.
+- Export filtered records.
+
+### Healthcare Analytics
+
+The Analytics page provides four visualisations:
+
+1. Patients by medical condition.
 2. Admission type distribution.
 3. Monthly admission trends.
 4. Average billing by medical condition.
 
-Users can filter the underlying records by medical condition,
-admission type and test result.
+Users can apply filters, zoom in, zoom out, reset chart views and save charts as PNG images.
 
-The charts are regenerated according to the selected filters.
+### Data Quality
 
-Monthly admission trends include months with zero admissions
-to maintain a continuous chronological timeline.
-
-### 4.5 Chart Navigation
-
-The chart navigation implementation was revised following
-manual testing of the original Matplotlib navigation toolbar.
-
-The revised implementation provides:
-
-- Controlled zoom-in functionality.
-- Controlled zoom-out functionality.
-- A displayed zoom percentage.
-- Minimum and maximum zoom limits.
-- Reset View functionality.
-- PNG chart export.
-
-The supported zoom range is approximately 100% to 305%.
-
-The revised implementation uses centred zooming rather than
-unrestricted rectangular zooming and panning.
-
-Automated regression testing passed after the modification.
-Complete manual verification of the revised chart controls
-remains outstanding.
-
-### 4.6 Data Quality Monitoring
-
-The application identifies potential data quality issues,
-including:
+The Data Quality page identifies:
 
 - Negative billing amounts.
 - Invalid hospital stays.
 - Zero-day hospital stays.
 - Statistical billing outliers.
 
-Billing outliers are identified using the Interquartile Range
-(IQR) method with a multiplier of 1.5.
+Users can inspect flagged records without modifying the original dataset.
 
-Flagged records can be inspected through a detailed patient
-information window.
+## 8. Dataset Validation
 
-Potential anomalies are reported rather than automatically
-removed or modified.
+The application checks the dataset before performing statistical calculations.
 
-### 4.7 CSV Export
+Validation includes:
 
-The application allows users to export filtered patient
-records into a separate CSV file.
+- Required column headings.
+- Duplicate column headings.
+- Missing or empty fields.
+- Valid patient ages.
+- Valid room numbers.
+- Numerical billing values.
+- Admission and discharge date formats.
+- Unexpected CSV fields.
 
-Export functionality includes:
+Invalid records are reported rather than silently accepted.
 
-- Sequential record numbering.
-- Structured column headings.
-- Formatted admission and discharge dates.
-- Consistent billing values.
-- UTF-8 encoding with a byte order mark.
-- CSV formula injection mitigation.
-- Original dataset overwrite protection.
-- File extension validation.
-- Error handling.
+### Validation Results
 
-Manual testing demonstrated that filtered records could be
-exported and opened in spreadsheet software.
-
-A SHA-256 comparison also confirmed that the original dataset
-remained unchanged during dataset protection testing.
-
-However, the expected overwrite protection warning was not
-observed during the manual test. This behaviour requires
-further verification.
-
-## 5. Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| Python 3.12.10 | Core application development |
-| Tkinter | Graphical user interface |
-| ttk | Interface components |
-| Matplotlib | Data visualisation |
-| CSV | Dataset loading and export |
-| Statistics | Statistical calculations |
-| Collections | Frequency analysis |
-| Datetime | Date validation and calculations |
-| Math | Numerical validation |
-| OS | File and path management |
-| Unittest | Automated software testing |
-| Bandit | Static security analysis |
-| Git | Version control |
-| GitHub | Repository management |
-| PyCharm | Development environment |
-
-The application does not directly import Pandas or NumPy
-for healthcare data processing.
-
-## 6. Project Structure
-
-```text
-CPS4003_Healthcare_Dashboard/
-│
-├── main.py
-├── dashboard.py
-├── analysis.py
-├── data_loader.py
-├── requirements.txt
-├── security_report.txt
-├── README.md
-├── DEVELOPMENT_LOG.md
-├── .gitignore
-├── .gitattributes
-│
-├── healthcare_dataset.csv
-│
-└── tests/
-    ├── test_analysis.py
-    ├── test_csv_integration.py
-    ├── test_dashboard.py
-    ├── test_data_loader.py
-    └── test_data_quality.py
-```
-
-### File Responsibilities
-
-| File | Responsibility |
-|---|---|
-| main.py | Supporting application entry point |
-| dashboard.py | Graphical interface and user interaction |
-| analysis.py | Statistical analysis and data quality calculations |
-| data_loader.py | CSV loading, validation and conversion |
-| requirements.txt | External package requirements |
-| security_report.txt | Bandit security analysis results |
-| README.md | Project documentation |
-| DEVELOPMENT_LOG.md | Development history and testing activities |
-| tests/ | Automated software testing |
-| .gitignore | Version control exclusions |
-| .gitattributes | Git file handling configuration |
-
-The healthcare dataset is maintained locally and excluded
-from the GitHub repository.
-
-## 7. Installation and Execution
-
-### Prerequisites
-
-- Python 3.12 or a compatible later version.
-- Tkinter support.
-- Access to the authorised healthcare dataset.
-- Required external Python packages.
-
-### Install Dependencies
-
-Open a terminal in the project directory and execute:
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-### Prepare the Dataset
-
-Place the authorised healthcare dataset in the project root
-directory using the following filename:
-
-```text
-healthcare_dataset.csv
-```
-
-### Launch the Application
-
-```bash
-python dashboard.py
-```
-
-The HealthScope graphical dashboard should open after
-successful dataset loading and validation.
-
-## 8. Dataset Information
-
-The application processes a structured educational
-healthcare dataset containing 499 valid patient records.
-
-### Dataset Fields
-
-1. Name
-2. Age
-3. Gender
-4. Blood Type
-5. Medical Condition
-6. Date of Admission
-7. Doctor
-8. Hospital
-9. Insurance Provider
-10. Billing Amount
-11. Room Number
-12. Admission Type
-13. Discharge Date
-14. Medication
-15. Test Results
-
-### Dataset Validation Results
-
-| Metric | Result |
+| Measurement | Result |
 |---|---:|
 | Total records processed | 499 |
-| Valid records | 499 |
+| Valid records loaded | 499 |
 | Rejected records | 0 |
 | Validation success rate | 100% |
 
-Successful structural validation does not mean that every
-record is free from potential data quality issues.
+Although the assessment brief refers to 500 records, the supplied dataset processed by HealthScope contains 499 records.
 
 ## 9. Statistical Results
 
-### 9.1 Age Statistics
-
-| Metric | Result |
+| Measurement | Result |
 |---|---:|
+| Total records | 499 |
 | Minimum age | 18 |
 | Maximum age | 85 |
 | Average age | 50.00 |
 | Median age | 49 |
+| Average hospital stay | 15.90 days |
+| Total billing | GBP 12,481,078.27 |
+| Average billing | GBP 25,012.18 |
+| Median billing | GBP 24,870.10 |
+| Minimum billing | GBP -502.51 |
+| Maximum billing | GBP 51,587.94 |
+| Average billing per day | GBP 2,618.28 |
 
-### 9.2 Medical Condition Distribution
+### Medical Condition Distribution
 
 | Medical Condition | Records |
 |---|---:|
-| Diabetes | 91 |
 | Cancer | 85 |
-| Hypertension | 85 |
-| Asthma | 83 |
 | Obesity | 80 |
+| Diabetes | 91 |
+| Asthma | 83 |
+| Hypertension | 85 |
 | Arthritis | 75 |
 | Total | 499 |
 
-### 9.3 Admission Type Distribution
+### Admission Type Distribution
 
 | Admission Type | Records |
 |---|---:|
-| Elective | 200 |
 | Urgent | 159 |
 | Emergency | 140 |
+| Elective | 200 |
 | Total | 499 |
 
-### 9.4 Test Result Distribution
+### Test Result Distribution
 
 | Test Result | Records |
 |---|---:|
-| Abnormal | 172 |
 | Normal | 171 |
 | Inconclusive | 156 |
+| Abnormal | 172 |
 | Total | 499 |
 
-### 9.5 Billing Statistics
+## 10. Advanced Features
 
-| Metric | Result |
+### Interactive Filtering
+
+The application allows users to combine search terms and categorical filters.
+
+Filtered records are stored separately so that the original dataset remains unchanged.
+
+### Outlier Detection
+
+The Interquartile Range (IQR) method is used to identify potential billing outliers.
+
+    IQR = Q3 - Q1
+
+    Lower boundary = Q1 - 1.5 * IQR
+
+    Upper boundary = Q3 + 1.5 * IQR
+
+Negative billing amounts are investigated separately.
+
+The application identified one negative billing record of GBP -502.51.
+
+### Interactive Chart Navigation
+
+The original Matplotlib navigation toolbar was replaced with controlled chart navigation after unexpected zoom behaviour was observed during manual testing.
+
+The revised controls include:
+
+- Zoom In.
+- Zoom Out.
+- Reset View.
+- Save Chart.
+
+Manual testing confirmed zoom levels of 100%, 125% and 156%.
+
+Zooming can restrict the visible chart area, but the reset function restores the original axis ranges.
+
+## 11. Export Functionality
+
+### CSV Export
+
+Users can export filtered healthcare records into a separate CSV file.
+
+The exported file includes structured headings, record numbering and formatted values.
+
+Spreadsheet formula injection mitigation and file extension checks are included.
+
+On Sunday, 6 December 2026, the Diabetes filter was applied and 91 records were exported.
+
+Independent PowerShell verification confirmed that the exported file contained exactly 91 records, all belonging to the Diabetes category.
+
+### PNG Export
+
+Analytical charts can be exported as PNG images.
+
+The medical condition chart was successfully exported and opened independently on 6 December 2026.
+
+The exported image retained its chart title, axis labels and all six medical condition categories.
+
+The verified test image had a resolution of 1375 x 582 pixels.
+
+## 12. Automated Testing
+
+The application uses Python's unittest framework.
+
+Tests cover normal inputs, invalid inputs, boundary conditions, exception handling and selected security-related functions.
+
+| Test Category | Tests Passed |
 |---|---:|
-| Total billing | £12,481,078.27 |
-| Average billing | £25,012.18 |
-| Median billing | £24,870.10 |
-| Minimum billing | -£502.51 |
-| Maximum billing | £51,587.94 |
-
-### 9.6 Additional Analytical Results
-
-| Metric | Result |
-|---|---:|
-| Average hospital stay | 15.90 days |
-| Average billing per day | £2,618.28 |
-
-### 9.7 Data Quality Results
-
-| Quality Issue | Identified Records |
-|---|---:|
-| Negative billing | 1 |
-| Invalid hospital stay | 0 |
-| Zero-day hospital stay | 0 |
-| Statistical billing outliers | 0 |
-
-The negative billing record contains a billing amount of
--£502.51 and is retained for investigation.
-
-The application does not assume that every unusual value
-represents an error.
-
-## 10. Automated Testing
-
-Automated testing was implemented using Python's unittest
-framework.
-
-The test suite evaluates normal inputs, boundary conditions,
-invalid inputs, statistical calculations, CSV integration,
-data quality detection and export security helpers.
-
-### Test Coverage Summary
-
-| Test Module | Tests |
-|---|---:|
-| test_analysis.py | 18 |
-| test_data_loader.py | 37 |
-| test_csv_integration.py | 15 |
-| test_data_quality.py | 8 |
-| test_dashboard.py | 15 |
+| Statistical analysis | 18 |
+| Data loading and validation | 37 |
+| CSV integration | 15 |
+| Data quality | 8 |
+| Dashboard helper functions | 15 |
 | Total | 93 |
 
-### Latest Regression Test Results
+### Latest Verified Results
 
-| Metric | Result |
+Date: Sunday, 6 December 2026
+
+    Ran 93 tests in 0.124s
+
+    OK
+
+All 93 automated tests passed successfully.
+
+Automated testing does not cover every possible graphical interaction, so manual testing was also conducted.
+
+## 13. Manual Testing
+
+Manual testing was used to evaluate the graphical interface and application behaviour.
+
+| Test | Observed Result |
 |---|---|
-| Test date | Saturday, 5 December 2026 |
-| Tests executed | 93 |
-| Tests passed | 93 |
-| Tests failed | 0 |
-| Execution time | 0.058 seconds |
-| Test success rate | 100% |
+| Dataset loading | 499 valid records |
+| Patient and doctor searching | Demonstrated |
+| Diabetes filtering | 91 records |
+| Emergency filtering | 140 records |
+| Abnormal test result filtering | 172 records |
+| Combined filtering | 10 records |
+| Filter reset | 499 records restored |
+| Patient details | Displayed successfully |
+| Table scrolling | Demonstrated |
+| Chart visualisation | Four charts displayed |
+| Interactive analytics filtering | Demonstrated |
+| Chart zoom in | 156% verified |
+| Chart zoom out | 125% verified |
+| Chart reset | 100% verified |
+| PNG chart export | Passed |
+| CSV export verification | 91 Diabetes records |
+| Negative billing detection | One record identified |
+| Application closure | Exit code 0 |
+| Dataset overwrite protection | Passed |
+| Dataset integrity | Hash comparisons returned True |
 
-### Execute Automated Tests
+The final eight planned evidence categories were completed on Sunday, 6 December 2026.
 
-```bash
-python -m unittest discover -s tests -p "test_*.py" -v
-```
+## 14. Security Analysis
 
-Latest recorded output:
+Bandit was used to examine the main Python modules for potential security issues.
 
-```text
-Ran 93 tests in 0.058s
+Latest verified scan: Saturday, 5 December 2026.
 
-OK
-```
-
-The automated tests provide evidence of the tested
-functionality but do not constitute complete graphical
-interface testing or measured code coverage.
-
-## 11. Manual Testing
-
-Manual testing was conducted to evaluate the graphical
-interface and practical user interactions.
-
-| Test ID | Functionality | Status |
-|---|---|---|
-| MT01 | Application launch | Passed |
-| MT02 | Overview statistics | Passed |
-| MT03 | Patient searching | Partially verified |
-| MT04 | Doctor searching | Passed |
-| MT05 | Individual filtering | Partially verified |
-| MT06 | Combined filtering | Partially verified |
-| MT07 | Filter reset | Passed |
-| MT08 | Patient details | Passed |
-| MT09 | Table scrolling | Passed |
-| MT10 | Chart rendering | Visually verified |
-| MT11 | Interactive analytics filtering | Functionally verified |
-| MT12 | Revised chart navigation | Manual verification pending |
-| MT13 | Data quality monitoring | Passed |
-| MT14 | CSV export | Visually verified |
-| MT15 | Dataset overwrite protection | Partially verified |
-| MT16 | Application closure | Confirmation pending |
-
-Manual tests are recorded according to the available
-evidence rather than being automatically classified as
-successful.
-
-## 12. Security Analysis
-
-Bandit was used to perform static security analysis on
-the principal application modules.
-
-### Security Analysis Command
-
-```bash
-python -m bandit dashboard.py analysis.py data_loader.py -f txt -o security_report.txt
-```
-
-### Latest Security Results
-
-| Metric | Result |
-|---|---|
-| Scan date | Saturday, 5 December 2026 |
-| Total lines scanned | 2,290 |
+| Security Measurement | Result |
+|---|---:|
+| Lines of code scanned | 2290 |
+| High severity findings | 0 |
+| Medium severity findings | 0 |
+| Low severity findings | 0 |
 | Lines skipped | 0 |
 | Files skipped | 0 |
-| High-severity issues | 0 |
-| Medium-severity issues | 0 |
-| Low-severity issues | 0 |
 
-Bandit reported:
+The scan reported no identified security issues.
 
-```text
-No issues identified.
-```
+These results provide useful static analysis evidence but do not guarantee complete application security.
 
-### Defensive Programming Measures
+## 15. Dataset Protection and Integrity
 
-- Structured CSV header validation.
-- Required field validation.
-- Numerical range validation.
-- Date format validation.
-- Non-finite billing value rejection.
-- Controlled exception handling.
-- CSV formula injection mitigation.
-- Original dataset path protection.
-- Export file extension validation.
-- Empty dataset handling.
-- Restricted chart zoom limits.
+The application includes protection against accidentally overwriting its source healthcare dataset.
 
-### Dataset Integrity Verification
+On Sunday, 6 December 2026, a temporary copy of the application and dataset was created to test this feature safely.
 
-The original healthcare dataset was backed up before
-manual overwrite protection testing.
+An attempt was made to export 91 filtered records using the temporary source dataset's filename.
 
-SHA-256 hashes of the original dataset and its backup
-were compared after the test.
+The application displayed the following warning:
 
-The comparison returned True, confirming that the original
-dataset contents remained identical to the backup.
+    The original healthcare dataset cannot be overwritten.
+    Please select a different filename.
 
-The expected graphical warning was not observed, so
-complete overwrite protection behaviour remains subject
-to further verification.
+SHA-256 hash comparisons were performed after the test.
 
-Static security analysis cannot guarantee that software
-is completely free from vulnerabilities.
+| Integrity Check | Result |
+|---|---|
+| Temporary dataset before and after testing | True |
+| Original project dataset and current backup | True |
 
-## 13. Software Design Principles
+The results confirmed that the tested overwrite attempt did not modify the temporary dataset.
 
-The project applies several fundamental programming and
-software engineering principles:
+The original project dataset also remained identical to its newly established backup.
 
-- Modular programming.
-- Object-oriented programming.
-- Separation of responsibilities.
-- Reusable functions.
-- Descriptive variable and function names.
-- Defensive programming.
-- Exception handling.
-- Input validation.
-- Maintainability.
-- Version control.
-- Systematic software testing.
+The backup comparison establishes integrity relative to the testing baseline rather than proving that the dataset has never been modified historically.
 
-Data loading, analytical calculations and graphical
-presentation are maintained in separate modules to reduce
-unnecessary dependencies between components.
+## 16. Installation and Execution
 
-## 14. Ethical and Data Protection Considerations
+### Requirements
 
-HealthScope is intended for educational healthcare data
-analysis rather than operational clinical decision-making.
+- Python 3.12 or later.
+- Required packages listed in requirements.txt.
+- Healthcare dataset placed in the project directory.
 
-The project considers:
+### Install Dependencies
 
-- Responsible handling of healthcare information.
-- Preservation of the original dataset.
-- Avoidance of unnecessary public data disclosure.
-- Transparent statistical calculations.
-- Responsible interpretation of unusual data.
-- Secure export practices.
-- Recognition of analytical limitations.
+    python -m pip install -r requirements.txt
 
-The healthcare dataset, generated exports and temporary
-backup files are excluded from the GitHub repository.
+### Launch the Application
 
-The application should not be used with identifiable
-real-world patient information without appropriate
-authorisation and additional security controls.
+    python dashboard.py
 
-## 15. Project Limitations
+### Run Automated Tests
 
-- The application uses a local CSV dataset.
-- No live healthcare database is connected.
-- User authentication and role-based access are not
-  implemented.
-- The interface is designed primarily for desktop use.
-- Statistical outliers require contextual interpretation.
-- Automated tests do not cover every graphical interaction.
-- The revised chart navigation requires further manual
-  verification.
-- Centred zooming does not provide unrestricted chart
-  panning or rectangular zoom selection.
-- Static security analysis cannot identify every possible
-  security vulnerability.
-- Some manual testing results remain partially verified.
+    python -m unittest discover -s tests -p "test_*.py" -v
 
-## 16. Future Improvements
+### Run Security Analysis
 
-Potential future improvements include:
+    python -m bandit dashboard.py analysis.py data_loader.py -f txt -o security_report.txt
 
-- Database integration.
-- Role-based authentication.
-- Encrypted storage.
-- More advanced analytical techniques.
-- Additional graphical visualisations.
-- Improved accessibility.
-- Automated graphical interface testing.
-- More flexible chart navigation.
-- Larger dataset performance testing.
-- Enhanced audit logging.
-- More comprehensive export validation.
+### Verify Application Closure
 
-## 17. Version Control
+After closing the application in PowerShell:
 
-Git and GitHub are used to maintain the development
-history of the application.
+    $LASTEXITCODE
+
+An exit code of zero indicates successful process termination.
+
+## 17. Version Control and Development History
+
+Git and GitHub were used to maintain the project's development history.
+
+The development log records important implementation decisions, testing activities, debugging experiences and improvements.
 
 Repository:
 
 https://github.com/saimon338/CPS4003-Healthcare-Dashboard
 
-The repository contains application source code, automated
-tests, project documentation and security analysis results.
+The healthcare dataset is excluded from the GitHub repository to avoid unnecessary data disclosure.
 
-The original healthcare dataset and temporary development
-files are maintained outside version control.
+## 18. Ethical Considerations
 
-### Verified GitHub Update
+HealthScope was developed for educational purposes.
 
-| Information | Details |
-|---|---|
-| Date | Sunday, 6 December 2026 |
-| Branch | main |
-| Verified commit | 17d2e66 |
-| Total commits at verification | 7 |
-| Upload status | Successful |
+Healthcare records should be handled responsibly, and unusual values should be investigated rather than automatically removed or modified.
 
-The verified update included:
+The application is not intended to provide medical advice or support clinical decision-making.
 
-- dashboard.py
-- security_report.txt
-- README.md
-- DEVELOPMENT_LOG.md
+The analytical results should not be generalised beyond the supplied dataset.
 
-The student identification information was subsequently
-added to the project documentation.
+## 19. Limitations and Future Improvements
 
-## 18. Development Documentation
+Although the application provides the planned analytical features, several areas could be improved.
 
-The DEVELOPMENT_LOG.md file provides a chronological
-record of project development, implementation decisions,
-testing activities, identified problems and improvements.
+Current limitations include:
 
-## 19. Author
+- Dependence on local CSV storage.
+- No user authentication.
+- No database integration.
+- Limited chart navigation compared with unrestricted panning.
+- Chart content may become cropped at higher zoom levels.
+- Limited automated graphical interface testing.
+- Potential performance limitations with substantially larger datasets.
 
-**Student Name:** Saimon Bhuiyan
+Future improvements could include:
 
-**Student ID (RegNum):** 2515865
+- Database integration.
+- Improved accessibility.
+- Additional healthcare visualisations.
+- More flexible chart navigation.
+- Automated graphical interface testing.
+- Stronger data access controls.
 
-**Programme:** BSc (Hons) Computer Science
+## 20. Conclusion
 
-**University:** St Mary's University, Twickenham, London
+HealthScope brings together data validation, statistical analysis, interactive visualisation and data quality monitoring within a single desktop application.
 
-**Module:** CPS4003 – Programming Principles and Techniques
+Developing this project provided practical experience in modular programming, debugging, exception handling, testing and version control.
 
-**Academic Year:** 2026
+The final testing activities demonstrated the importance of independently verifying application behaviour rather than relying only on success messages.
 
-**Last Documentation Update:** Sunday, 6 December 2026
+All eight planned final evidence categories were completed on 6 December 2026.
+
+The application provides a functional foundation for further development while demonstrating the programming principles explored throughout CPS4003.
+
+---
+
+Last updated: Sunday, 6 December 2026.
