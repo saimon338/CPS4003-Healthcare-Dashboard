@@ -4,10 +4,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 
 from matplotlib.figure import Figure
-from matplotlib.backends.backend_tkagg import (
-    FigureCanvasTkAgg,
-    NavigationToolbar2Tk
-)
+from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
 from data_loader import load_healthcare_data
 from analysis import (
@@ -1876,7 +1873,7 @@ class HealthcareDashboard:
 
     @staticmethod
     def add_chart(parent, figure):
-        """Embed a chart with interactive navigation controls."""
+        """Embed a chart with controlled navigation."""
 
         card = tk.Frame(
             parent,
@@ -1898,17 +1895,227 @@ class HealthcareDashboard:
 
         chart.draw()
 
-        toolbar = NavigationToolbar2Tk(
-            chart,
+        original_limits = [
+            (
+                axis,
+                axis.get_xlim(),
+                axis.get_ylim()
+            )
+            for axis in figure.axes
+        ]
+
+        zoom_level = 0
+        maximum_zoom = 5
+
+        controls = tk.Frame(
             card,
-            pack_toolbar=False
+            bg=WHITE
         )
 
-        toolbar.update()
-
-        toolbar.pack(
+        controls.pack(
             side="bottom",
-            fill="x"
+            fill="x",
+            padx=12,
+            pady=12
+        )
+
+        status_label = tk.Label(
+            controls,
+            text="Zoom: 100%",
+            font=(FONT, 10),
+            bg=WHITE,
+            fg=MUTED
+        )
+
+        status_label.pack(
+            side="right",
+            padx=10
+        )
+
+        def update_view():
+            """Apply a bounded zoom level."""
+
+            factor = 0.8 ** zoom_level
+
+            for axis, x_limits, y_limits in original_limits:
+
+                x_min, x_max = x_limits
+                y_min, y_max = y_limits
+
+                x_centre = (x_min + x_max) / 2
+                y_centre = (y_min + y_max) / 2
+
+                x_half = (
+                    (x_max - x_min) * factor / 2
+                )
+
+                y_half = (
+                    (y_max - y_min) * factor / 2
+                )
+
+                axis.set_xlim(
+                    x_centre - x_half,
+                    x_centre + x_half
+                )
+
+                axis.set_ylim(
+                    y_centre - y_half,
+                    y_centre + y_half
+                )
+
+            percentage = round(100 / factor)
+
+            status_label.configure(
+                text=f"Zoom: {percentage}%"
+            )
+
+            zoom_in_button.configure(
+                state=(
+                    "disabled"
+                    if zoom_level >= maximum_zoom
+                    else "normal"
+                )
+            )
+
+            zoom_out_button.configure(
+                state=(
+                    "disabled"
+                    if zoom_level == 0
+                    else "normal"
+                )
+            )
+
+            chart.draw_idle()
+
+        def zoom_in():
+            """Increase chart magnification."""
+
+            nonlocal zoom_level
+
+            if zoom_level < maximum_zoom:
+                zoom_level += 1
+                update_view()
+
+        def zoom_out():
+            """Reduce chart magnification."""
+
+            nonlocal zoom_level
+
+            if zoom_level > 0:
+                zoom_level -= 1
+                update_view()
+
+        def reset_view():
+            """Restore the original chart view."""
+
+            nonlocal zoom_level
+
+            zoom_level = 0
+            update_view()
+
+        def save_chart():
+            """Save the current chart as a PNG image."""
+
+            filename = filedialog.asksaveasfilename(
+                title="Save Healthcare Chart",
+                defaultextension=".png",
+                filetypes=[
+                    ("PNG Image", "*.png")
+                ],
+                initialfile="healthscope_chart.png",
+                parent=card.winfo_toplevel()
+            )
+
+            if not filename:
+                return
+
+            try:
+                if HealthcareDashboard.is_protected_dataset(
+                    filename
+                ):
+                    messagebox.showwarning(
+                        "Protected Dataset",
+                        "The original dataset cannot be overwritten.",
+                        parent=card.winfo_toplevel()
+                    )
+                    return
+
+                if not filename.lower().endswith(".png"):
+                    messagebox.showwarning(
+                        "Invalid File Type",
+                        "Please select a PNG filename.",
+                        parent=card.winfo_toplevel()
+                    )
+                    return
+
+                figure.savefig(
+                    filename,
+                    format="png",
+                    dpi=150,
+                    bbox_inches="tight"
+                )
+
+                messagebox.showinfo(
+                    "Chart Saved",
+                    "The chart was successfully saved.",
+                    parent=card.winfo_toplevel()
+                )
+
+            except (OSError, ValueError) as error:
+                messagebox.showerror(
+                    "Save Failed",
+                    str(error),
+                    parent=card.winfo_toplevel()
+                )
+
+        def create_button(title, command, colour):
+            """Create a consistently styled chart button."""
+
+            button = tk.Button(
+                controls,
+                text=title,
+                command=command,
+                font=(FONT, 10),
+                bg=colour,
+                fg=WHITE,
+                activebackground=colour,
+                activeforeground=WHITE,
+                disabledforeground="#C5CED8",
+                relief="flat",
+                padx=12,
+                pady=7,
+                cursor="hand2"
+            )
+
+            button.pack(
+                side="left",
+                padx=(0, 8)
+            )
+
+            return button
+
+        zoom_in_button = create_button(
+            "Zoom In",
+            zoom_in,
+            BLUE
+        )
+
+        zoom_out_button = create_button(
+            "Zoom Out",
+            zoom_out,
+            BLUE
+        )
+
+        create_button(
+            "Reset View",
+            reset_view,
+            ACCENT
+        )
+
+        create_button(
+            "Save Chart",
+            save_chart,
+            SIDEBAR
         )
 
         chart.get_tk_widget().pack(
@@ -1917,6 +2124,9 @@ class HealthcareDashboard:
             padx=10,
             pady=10
         )
+
+        update_view()
+
 
 
 # ==========================================

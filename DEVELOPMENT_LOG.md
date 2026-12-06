@@ -1,1049 +1,955 @@
-# HealthScope — Development Diary
+# HealthScope – Development Log
 
 ## Project Information
 
 | Information | Details |
 |---|---|
 | Student | Saimon Bhuiyan |
-| University | St Mary's University, London |
+| University | St Mary's University, Twickenham |
 | Programme | BSc (Hons) Computer Science |
-| Module | CPS4003 — Programming Principles and Techniques |
+| Module | CPS4003 – Programming Principles and Techniques |
 | Assessment | Assessment 2 |
-| Project | HealthScope — Interactive Healthcare Dashboard |
-| Submission Deadline | 11 December 2026 |
+| Project | HealthScope – Healthcare Analytics Dashboard |
 | Programming Language | Python 3.12.10 |
 | Development Environment | PyCharm |
-| Last Updated | Friday, 4 December 2026 |
+| Submission Deadline | Friday, 11 December 2026 |
 
-## Development Objectives
+## Purpose of the Development Log
 
-The objective of this project is to develop a reliable,
-interactive healthcare dashboard using Python.
+This development log documents the progression of the
+HealthScope healthcare analytics application.
 
-The project demonstrates programming principles,
-statistical analysis, data validation, graphical
-interface development, software testing, defensive
-programming and version control.
+It records implementation activities, technical decisions,
+problems encountered, testing procedures, improvements
+and development outcomes.
 
-The main objectives include:
-
-- Developing a modular Python application.
-- Processing and validating healthcare records.
-- Performing descriptive statistical analysis.
-- Developing interactive healthcare visualisations.
-- Implementing patient searching and filtering.
-- Identifying potential data quality issues.
-- Providing secure CSV export functionality.
-- Conducting systematic software testing.
-- Maintaining professional project documentation.
-- Using Git and GitHub for version control.
+Early development entries are retrospective summaries.
+Where the precise development date cannot be independently
+confirmed, the date is identified as approximate.
 
 ---
 
-## Entry 01 — Thursday, 19 November 2026
-(Retrospective date — confirmation required)
+## Entry 01 – Initial Project Planning and Dataset Exploration
 
-### Activity
+**Retrospective date:** Thursday, 19 November 2026
+**Date status:** Approximate
+**Development Stage:** Planning and requirements analysis
 
-Initial development and statistical analysis.
+### Activities
 
-### Work Undertaken
+- Reviewed the assessment requirements.
+- Identified the principal healthcare analysis requirements.
+- Examined the structure of the healthcare dataset.
+- Identified numerical, categorical and date-based fields.
+- Planned a modular Python application.
+- Considered suitable statistical and graphical techniques.
 
-- Reviewed the healthcare dashboard assessment requirements.
-- Examined the structure of healthcare records.
-- Worked on healthcare data analysis.
-- Developed statistical calculation functions.
-- Worked on automated testing.
+### Technical Decisions
 
-### Technical Focus
+The application was organised around separate modules for
+data loading, statistical analysis and graphical presentation.
 
-- Python functions.
-- Lists and dictionaries.
-- Statistical calculations.
-- Modular programming.
-- Basic automated testing.
+This structure was selected to improve maintainability,
+readability and independent testing.
 
-### Learning and Reflection
+### Outcome
 
-Separating statistical calculations from the graphical
-interface helps improve maintainability and makes
-individual functions easier to test.
-
-Breaking the project into smaller components also
-makes complex programming tasks more manageable.
+Established the initial project structure and development
+objectives.
 
 ---
 
-## Entry 02 — Saturday, 21 November 2026
-(Retrospective date — confirmation required)
+## Entry 02 – Statistical Analysis and Data Quality Planning
 
-### Activity
+**Retrospective date:** Saturday, 21 November 2026
+**Date status:** Approximate
+**Development Stage:** Analytical functionality
 
-Data quality analysis and statistical outlier detection.
+### Activities
 
-### Work Undertaken
+- Developed descriptive statistical calculations.
+- Implemented frequency analysis.
+- Examined healthcare billing values.
+- Considered potential inconsistencies in healthcare data.
+- Investigated hospital length-of-stay calculations.
+- Planned data quality monitoring functionality.
 
-- Worked on healthcare data quality checks.
-- Investigated unusual billing values.
-- Developed approaches to identifying invalid hospital stays.
-- Reviewed zero-day hospital stays.
-- Worked on statistical outlier detection.
+### Technical Decisions
 
-### Technical Focus
+Potentially unusual healthcare values were retained rather
+than automatically removed.
 
-- Conditional statements.
-- Numerical validation.
-- Statistical quartiles.
-- Interquartile range.
-- Data quality classification.
+The Interquartile Range method was selected for identifying
+potential billing outliers.
 
-### Learning and Reflection
+### Outcome
 
-Unusual healthcare records should be flagged for
-further investigation rather than automatically removed.
-
-An unusual value does not necessarily represent
-an incorrect value.
-
-Preserving the original information supports
-transparency and responsible data analysis.
+Established the analytical and data quality foundations
+of the application.
 
 ---
 
-## Entry 03 — Thursday, 26 November 2026
-(Retrospective date — confirmation required)
+## Entry 03 – Dataset Validation and Graphical Interface
 
-### Activity
+**Date:** Thursday, 26 November 2026
+**Development Stage:** Core implementation
 
-Code refinement and data validation.
+### Activities
 
-### Work Undertaken
+- Developed CSV loading and validation functionality.
+- Implemented required column validation.
+- Added numerical and date conversion.
+- Added missing field and invalid value handling.
+- Developed the graphical dashboard.
+- Implemented patient record presentation.
+- Introduced statistical summaries and visualisations.
 
-- Worked on improving existing Python functions.
-- Reviewed CSV validation procedures.
-- Investigated potential data processing problems.
-- Worked on regression testing.
-- Reviewed exception handling.
-- Improved the organisation of analytical functions.
+### Problems Encountered
 
-### Technical Focus
+The dataset contained different field types requiring
+appropriate validation and conversion.
 
-- CSV processing.
-- Data type conversion.
-- Input validation.
-- Exception handling.
-- Function reusability.
+The graphical patient table also required improvements
+to display information clearly.
 
-### Learning and Reflection
+### Solutions
 
-Validating data before performing statistical calculations
-reduces the risk of misleading results.
+- Implemented separate validation functions.
+- Introduced consistent date handling.
+- Applied numerical validation.
+- Improved table organisation.
+- Separated data processing from graphical presentation.
 
-Organised functions and meaningful variable names
-also make software easier to understand and maintain.
+### Outcome
 
----
-
-## Entry 04 — Wednesday, 2 December 2026
-(Retrospective date — confirmation required)
-
-### Activity
-
-Automated testing and data loader preparation.
-
-### Work Undertaken
-
-- Reviewed automated test discovery.
-- Worked on data loader testing.
-- Prepared additional validation test cases.
-- Reviewed the organisation of project files.
-- Examined boundary values and invalid inputs.
-
-### Technical Focus
-
-- Python unittest framework.
-- Test case development.
-- Boundary value testing.
-- Invalid input testing.
-- Software reliability.
-
-### Learning and Reflection
-
-Automated testing provides a repeatable method of
-checking software behaviour whenever changes are
-introduced.
-
-Testing invalid inputs is particularly important
-because applications must respond appropriately
-when unexpected data is encountered.
+Established a functional healthcare dashboard capable
+of processing and presenting healthcare records.
 
 ---
 
-## Entry 05 — Thursday, 3 December 2026
+## Entry 04 – Automated Testing and Reliability Improvements
 
-### Activity
+**Retrospective date:** Wednesday, 2 December 2026
+**Date status:** Approximate
+**Development Stage:** Software testing
 
-CSV integration testing and statistical verification.
+### Activities
 
-### Work Undertaken
-
-- Developed CSV integration tests.
-- Tested valid and invalid healthcare records.
-- Reviewed missing fields and malformed CSV data.
-- Checked numerical and date validation.
-- Reviewed exception handling.
-- Expanded the automated test suite to 78 tests.
-- Verified healthcare dataset processing.
-- Reviewed statistical analysis results.
-
-### Dataset Validation Results
-
-| Metric | Result |
-|---|---:|
-| Total records processed | 499 |
-| Valid records | 499 |
-| Rejected records | 0 |
-| Validation success rate | 100% |
-
-### Statistical Analysis Results
-
-| Metric | Result |
-|---|---:|
-| Minimum age | 18 years |
-| Maximum age | 85 years |
-| Average age | Approximately 50 years |
-| Median age | 49 years |
-| Total billing | £12,481,078.27 |
-| Average billing | £25,012.18 |
-| Median billing | £24,870.10 |
-| Average hospital stay | 15.90 days |
-| Average billing per day | £2,618.28 |
-
-### Medical Condition Distribution
-
-| Medical Condition | Records |
-|---|---:|
-| Arthritis | 75 |
-| Asthma | 83 |
-| Cancer | 85 |
-| Diabetes | 91 |
-| Hypertension | 85 |
-| Obesity | 80 |
-| Total | 499 |
-
-### Admission Type Distribution
-
-| Admission Type | Records |
-|---|---:|
-| Elective | 200 |
-| Emergency | 140 |
-| Urgent | 159 |
-| Total | 499 |
-
-### Test Result Distribution
-
-| Test Result | Records |
-|---|---:|
-| Normal | 171 |
-| Abnormal | 172 |
-| Inconclusive | 156 |
-| Total | 499 |
-
-### Testing Outcome
-
-The recorded automated test execution completed
-successfully with 78 passing tests.
-
-### Learning and Reflection
-
-Integration testing complements individual unit tests
-by examining how different parts of the data processing
-system work together.
-
-Comparing statistical results with the processed
-dataset provides additional confidence in the
-accuracy of analytical functions.
-
----
-
-## Entry 06 — Thursday, 3 December 2026
-
-### Activity
-
-Interactive healthcare dashboard development.
-
-### Work Undertaken
-
-- Improved the graphical interface using Tkinter.
-- Developed a consistent dashboard colour scheme.
-- Developed reusable statistical summary cards.
-- Added patient name searching.
-- Added doctor name searching.
-- Implemented combined healthcare record filters.
-- Added horizontal and vertical table scrollbars.
-- Added individual patient record details.
-- Integrated interactive Matplotlib charts.
-- Added chart navigation and zoom controls.
-- Developed dynamic analytics filtering.
-- Improved the presentation of patient information.
-- Added data quality monitoring functionality.
-
-### Dashboard Sections
-
-1. Overview
-2. Patients
-3. Analytics
-4. Data Quality
-
-### Charts Implemented
-
-- Medical condition distribution bar chart.
-- Admission type distribution pie chart.
-- Monthly admission trends line chart.
-- Average billing by medical condition bar chart.
-
-### Interactive Features
-
-- Patient and doctor searching.
-- Medical condition filtering.
-- Admission type filtering.
-- Test result filtering.
-- Combined filtering.
-- Filter resetting.
-- Individual patient record details.
-- CSV export.
-- Interactive chart navigation.
-
-### Learning and Reflection
-
-Interactive visualisations allow users to explore
-healthcare information more effectively than static
-tables alone.
-
-Filtering enables users to focus on specific
-categories of healthcare records.
-
-A consistent graphical layout improves usability
-and makes analytical information easier to interpret.
-
----
-
-## Entry 07 — Thursday, 3 December 2026
-
-### Activity
-
-Code quality improvement and defensive programming.
-
-### Problems Identified
-
-- Variable shadowing.
-- Ambiguous type inference.
-- Unresolved references in test mocks.
-- Potential CSV export security risks.
-- Potential accidental overwriting of the original dataset.
-
-### Solutions Implemented
-
-- Renamed variables to improve readability.
-- Introduced explicit type annotations.
-- Refined mocking approaches in automated tests.
-- Added original dataset overwrite protection.
-- Added CSV filename extension validation.
-- Introduced spreadsheet formula injection mitigation.
-- Improved patient record selection checks.
+- Reviewed the analytical functions.
+- Developed automated unit tests.
+- Tested valid and invalid inputs.
+- Evaluated numerical boundary conditions.
+- Tested empty dataset behaviour.
 - Improved exception handling.
-- Reviewed reusable graphical interface components.
+- Reviewed data quality calculations.
 
-### Security Measures
+### Technical Decisions
 
-- Required field validation.
-- Numerical and date validation.
-- CSV structure validation.
-- Invalid input rejection.
-- Spreadsheet formula injection mitigation.
-- Dataset overwrite protection.
-- Defensive record selection checks.
-- Controlled CSV export functionality.
+Python's unittest framework was selected to provide
+repeatable automated testing without requiring an
+additional testing dependency.
 
-### Learning and Reflection
+### Outcome
 
-Readable code and defensive programming techniques
-are important for long-term software maintainability.
-
-Security considerations should be incorporated
-throughout development rather than treated as
-a separate activity at the end of the project.
-
-Protecting the original dataset also helps preserve
-data integrity.
+Established an automated testing framework for evaluating
+the reliability of the application's core functionality.
 
 ---
 
-## Entry 08 — Thursday, 3 December 2026
+## Entry 05 – CSV Integration Testing
 
-### Activity
+**Date:** Thursday, 3 December 2026
+**Development Stage:** Integration testing
 
-Advanced automated testing.
+### Activities
 
-### Work Undertaken
+- Expanded the automated testing suite.
+- Implemented CSV integration tests.
+- Tested valid and malformed CSV structures.
+- Tested missing and unexpected columns.
+- Tested empty datasets.
+- Tested missing and invalid field values.
+- Tested quoted CSV values.
+- Evaluated file-reading exception handling.
 
-Added 15 automated dashboard security tests covering:
+### Results
 
-- Normal text values.
-- Empty text values.
-- Positive numerical values.
-- Negative numerical values.
-- Spreadsheet formula prefixes.
-- Whitespace prefixes.
-- Control-character prefixes.
-- Original dataset overwrite protection.
-- Equivalent file paths.
-- Simulated file aliases.
-- Alternative export destinations.
+| Metric | Result |
+|---|---:|
+| Automated tests executed | 78 |
+| Tests passed | 78 |
+| Tests failed | 0 |
+| Valid healthcare records | 499 |
+| Rejected healthcare records | 0 |
 
-### Automated Test Distribution
+### Outcome
 
-| Test Category | Number of Tests |
+The expanded testing suite demonstrated successful
+operation of the tested analytical and data loading
+functionality.
+
+---
+
+## Entry 06 – Graphical Interface Improvements
+
+**Date:** Thursday, 3 December 2026
+**Development Stage:** Interface development
+
+### Activities
+
+- Improved the dashboard layout.
+- Refined the navigation sidebar.
+- Improved overview statistic cards.
+- Added sequential patient record numbering.
+- Improved patient name presentation.
+- Added doctor information to the patient table.
+- Implemented horizontal and vertical scrolling.
+- Improved detailed patient information windows.
+- Added dynamic record counts.
+
+### Problems Encountered
+
+The original patient table did not provide convenient
+access to every displayed column.
+
+Some information was difficult to inspect because of
+the available window dimensions.
+
+### Solutions
+
+Horizontal and vertical scrollbars were implemented.
+
+Patient details were presented in a separate scrollable
+window containing the complete record.
+
+### Outcome
+
+Improved usability, readability and access to patient
+information.
+
+---
+
+## Entry 07 – Interactive Analytics and Advanced Features
+
+**Date:** Thursday, 3 December 2026
+**Development Stage:** Advanced functionality
+
+### Activities
+
+- Implemented interactive analytical filters.
+- Added medical condition filtering.
+- Added admission type filtering.
+- Added test result filtering.
+- Implemented combined filtering.
+- Added filter reset functionality.
+- Improved monthly admission trend presentation.
+- Implemented data quality monitoring.
+- Added detailed inspection of flagged records.
+
+### Technical Decisions
+
+The analytical charts were designed to regenerate using
+the currently selected filter conditions.
+
+Monthly admission trends were structured to include
+months with zero admissions.
+
+### Outcome
+
+Established interactive analytical functionality and
+advanced data quality monitoring.
+
+---
+
+## Entry 08 – Defensive Programming and Export Security
+
+**Date:** Thursday, 3 December 2026
+**Development Stage:** Security and code quality
+
+### Activities
+
+- Reviewed file export functionality.
+- Implemented CSV formula injection mitigation.
+- Added original dataset path protection.
+- Added file extension validation.
+- Improved export exception handling.
+- Reviewed numerical validation.
+- Improved handling of empty filtered datasets.
+- Developed automated tests for export security helpers.
+
+### Technical Decisions
+
+The original dataset was treated as a protected input
+file rather than an export destination.
+
+Text values beginning with potentially executable
+spreadsheet formula characters were handled defensively.
+
+### Outcome
+
+Improved defensive programming and reduced risks
+associated with CSV export.
+
+---
+
+## Entry 09 – Expanded Automated Regression Testing
+
+**Date:** Thursday, 3 December 2026
+**Development Stage:** Regression testing
+
+### Activities
+
+- Added automated dashboard security helper tests.
+- Tested spreadsheet formula injection mitigation.
+- Tested equivalent dataset paths.
+- Tested alternative export paths.
+- Tested dataset file alias protection.
+- Executed the complete automated testing suite.
+
+### Results
+
+| Test Category | Tests |
 |---|---:|
 | Statistical analysis | 18 |
-| CSV integration | 15 |
-| Dashboard security | 15 |
 | Data loader validation | 37 |
-| Data quality analysis | 8 |
+| CSV integration | 15 |
+| Data quality | 8 |
+| Dashboard security helpers | 15 |
 | Total | 93 |
 
-### Recorded Test Execution
+All 93 automated tests passed.
 
-- Total tests executed: 93
-- Successful tests: 93
-- Failed tests: 0
-- Success rate: 100%
-- Execution time: 0.053 seconds
+### Outcome
 
-### Further Improvements
-
-Dashboard security tests were subsequently refined
-to address PyCharm inspection warnings.
-
-A further regression test was planned to verify
-the updated implementation.
-
-### Learning and Reflection
-
-Testing security-related functionality is important
-because successful statistical calculations alone
-do not demonstrate that an application handles
-data safely.
-
-Automated tests help identify unintended changes
-when existing functions are modified.
+The expanded regression suite provided evidence that
+the tested functionality operated successfully after
+the latest modifications.
 
 ---
 
-## Entry 09 — Thursday, 3 December 2026
+## Entry 10 – Static Security Analysis
 
-### Activity
+**Date:** Thursday, 3 December 2026
+**Development Stage:** Security evaluation
 
-Static security analysis.
+### Activities
 
-### Tool Used
+- Configured Bandit security analysis.
+- Scanned the principal application modules.
+- Reviewed the reported security findings.
+- Generated a security analysis report.
 
-Bandit version 1.9.4.
+### Command
 
-### Files Analysed
+```bash
+python -m bandit dashboard.py analysis.py data_loader.py -f txt -o security_report.txt
+```
 
-- dashboard.py
-- analysis.py
-- data_loader.py
+### Results
 
-### Command Executed
-
-    python -m bandit dashboard.py analysis.py data_loader.py -f txt -o security_report.txt
-
-### Recorded Security Results
-
-| Security Metric | Result |
+| Metric | Result |
 |---|---:|
-| Lines of code scanned | 2,124 |
-| Low severity issues | 0 |
-| Medium severity issues | 0 |
-| High severity issues | 0 |
-| Files skipped | 0 |
+| Lines scanned | 2,124 |
+| High-severity issues | 0 |
+| Medium-severity issues | 0 |
+| Low-severity issues | 0 |
 
-### Evidence
+### Outcome
 
-    security_report.txt
+No security issues were identified by Bandit during
+this recorded scan.
 
-### Learning and Reflection
-
-Static security analysis helps identify common
-programming vulnerabilities.
-
-However, a successful security scan does not
-guarantee complete application security.
-
-Manual testing, responsible data handling and
-appropriate validation remain necessary.
+The results were treated as static analysis evidence
+rather than a guarantee of complete software security.
 
 ---
 
-## Entry 10 — Thursday, 3 December 2026
+## Entry 11 – Documentation and GitHub Deployment
 
-### Activity
+**Date:** Thursday, 3 December 2026
+**Development Stage:** Documentation and version control
 
-Project documentation and repository preparation.
+### Activities
 
-### Documentation Prepared
+- Prepared project documentation.
+- Created the development log.
+- Prepared dependency information.
+- Configured the Git ignore file.
+- Established the GitHub repository.
+- Connected the local project to GitHub.
+- Resolved the initial repository history differences.
+- Uploaded the initial project source code and tests.
 
-- README.md
-- requirements.txt
-- .gitignore
-- DEVELOPMENT_LOG.md
-- security_report.txt
+### Technical Decisions
 
-### Development Environment
+The following items were excluded from version control:
 
-| Technology | Version |
-|---|---|
-| Python | 3.12.10 |
-| Development environment | PyCharm |
-| Matplotlib | 3.11.2 |
-| Bandit | 1.9.4 |
-| Git | 2.45.1.windows.1 |
-
-### Work Undertaken
-
-- Documented project functionality.
-- Recorded installation instructions.
-- Recorded external dependencies.
-- Documented automated testing procedures.
-- Documented security analysis procedures.
-- Prepared Git exclusion rules.
-- Organised development activities.
-- Prepared the project for GitHub.
-
-### Learning and Reflection
-
-Documentation is an essential part of software
-development because it helps users understand,
-install, test and maintain an application.
-
-Recording software dependencies helps improve
-reproducibility.
-
-A structured development diary also provides
-a record of technical progress and challenges.
-
----
-
-## Entry 11 — Thursday, 3 December 2026
-
-### Activity
-
-Git version control and GitHub repository deployment.
-
-### Work Undertaken
-
-- Verified Git installation.
-- Initialised the local Git repository.
-- Configured the .gitignore file.
-- Verified excluded files and directories.
-- Staged 14 project files.
-- Created the initial local Git commit.
-- Created a private GitHub repository.
-- Connected the local repository to GitHub.
-- Merged independent repository histories.
-- Successfully uploaded the project.
-- Verified the uploaded files through GitHub.
-
-### Challenges Identified
-
-The initial GitHub repository contained a separate
-initial commit created through GitHub Desktop.
-
-The local PyCharm project and the GitHub repository
-therefore had independent commit histories.
-
-### Solutions Implemented
-
-The local project was connected to the existing
-GitHub repository using its HTTPS URL.
-
-The independent repository histories were merged
-without deleting existing commits or using a
-forced push.
-
-The merged project was subsequently uploaded to
-GitHub and verified through the web interface.
-
-### Git Commands Used
-
-    git init
-    git branch -M main
-    git status
-    git add .
-    git commit
-    git remote add origin
-    git pull origin main --allow-unrelated-histories --no-rebase --no-edit
-    git push -u origin main
-
-### Repository Information
-
-| Information | Details |
-|---|---|
-| Repository name | CPS4003-Healthcare-Dashboard |
-| Platform | GitHub |
-| Visibility | Private |
-| Main branch | main |
-| Commits at initial verification | 3 |
-| Initial upload status | Successful |
-
-### Verified Repository Contents
-
-- .gitattributes
-- .gitignore
-- DEVELOPMENT_LOG.md
-- README.md
-- analysis.py
-- dashboard.py
-- data_loader.py
-- main.py
-- requirements.txt
-- security_report.txt
-- tests/
-
-### Excluded Files and Directories
-
-- Virtual environment files.
-- PyCharm configuration files.
+- Virtual environments.
 - Python cache files.
-- Temporary CSV export files.
-- Original healthcare dataset pending distribution permission.
+- IDE configuration files.
+- Healthcare dataset.
+- Generated CSV exports.
+- Temporary files.
+- Backup files.
 
-### Repository Link
+### Outcome
+
+Established a functioning version-controlled project
+repository.
+
+Repository:
 
 https://github.com/saimon338/CPS4003-Healthcare-Dashboard
 
-### Learning and Reflection
+---
 
-Version control helps maintain an organised
-development history, preserve source code and
-manage changes throughout the software
-development lifecycle.
+## Entry 12 – Manual Dashboard Testing
 
-This activity demonstrates the importance of
-understanding the relationship between local
-and remote repositories.
+**Date:** Saturday, 5 December 2026
+**Development Stage:** Functional testing
 
-Merging independent repository histories preserves
-existing development records without unnecessarily
-overwriting previous commits.
+### Activities
+
+- Launched the healthcare dashboard.
+- Verified overview statistics.
+- Tested patient name searching.
+- Tested doctor name searching.
+- Tested individual filtering.
+- Tested combined filtering.
+- Tested filter reset functionality.
+- Inspected patient details.
+- Tested horizontal and vertical scrolling.
+
+### Recorded Results
+
+| Functionality | Observed Result |
+|---|---|
+| Total records | 499 |
+| Average age | 50.0 years |
+| Average hospital stay | 15.9 days |
+| Total billing | Approximately £12.48 million |
+| Diabetes filter | 91 records |
+| Emergency filter | 140 records |
+| Abnormal result filter | 172 records |
+| Combined Diabetes, Emergency and Abnormal filters | 10 records |
+| Reset filters | 499 records |
+
+### Observations
+
+Doctor searching successfully returned the expected
+matching record using a partial case-insensitive query.
+
+Patient details were accessible through a separate
+window.
+
+Horizontal and vertical scrolling provided access to
+additional columns and records.
+
+Some filtering screenshots did not display every
+relevant column, so complete independent verification
+of those filtered rows remained outstanding.
+
+### Outcome
+
+The principal dashboard interactions were functionally
+demonstrated, with additional evidence required for
+some filtering scenarios.
 
 ---
 
-## Entry 12 — Friday, 4 December 2026
+## Entry 13 – Interactive Chart Testing
 
-### Activity
+**Date:** Saturday, 5 December 2026
+**Development Stage:** Visualisation testing
 
-Documentation refinement and GitHub synchronisation.
+### Activities
 
-### Work Undertaken
+- Tested the medical condition distribution chart.
+- Tested the admission type distribution chart.
+- Tested monthly admission trends.
+- Tested average billing comparisons.
+- Applied analytical filters.
+- Inspected chart updates.
+- Tested analytical filter reset functionality.
 
-- Reviewed the README documentation.
-- Reviewed the development diary.
-- Refined project documentation.
-- Improved documentation consistency.
-- Saved updated documentation locally.
-- Staged and committed documentation changes.
-- Uploaded updated documentation to GitHub.
-- Confirmed the updated versions were visible.
+### Observations
 
-### Challenges Identified
+All four principal chart types rendered successfully.
 
-The updated local documentation was not immediately
-reflected in the GitHub repository.
+Applying the Diabetes filter reduced the analytical
+dataset to 91 records.
 
-### Solutions Implemented
+The charts updated to represent the filtered records.
 
-The local files and repository status were reviewed.
+The monthly admission chart retained a continuous
+timeline, including months with zero admissions.
 
-The documentation changes were committed and pushed
-to the main branch.
+Resetting the analytical filters restored the complete
+record count.
 
-The updated documentation was subsequently confirmed
-through the GitHub interface.
+### Limitations
 
-### Git Commands Used
+Exact monthly admission values and every average
+billing value were not independently recalculated
+during the graphical test.
 
-    git status
-    git add README.md DEVELOPMENT_LOG.md
-    git commit
-    git push origin main
+### Outcome
 
-### Learning and Reflection
-
-Saving files locally does not automatically update
-a remote GitHub repository.
-
-Changes must be staged, committed and pushed
-before they become available remotely.
-
-Verifying remote repository contents is an important
-part of maintaining accurate project documentation.
+Interactive chart rendering and filtering were
+functionally demonstrated.
 
 ---
 
-## Entry 13 — Friday, 4 December 2026
+## Entry 14 – Chart Navigation Problem and Implementation Revision
 
-### Activity
+**Date:** Saturday, 5 December 2026
+**Development Stage:** Problem investigation and refinement
 
-Final automated regression testing.
+### Problem Identified
 
-### Objective
+During manual testing, the original Matplotlib
+navigation toolbar did not provide the expected
+zooming behaviour.
 
-To verify that the application continues to satisfy
-the existing automated test cases following the
-latest development changes.
+Although the toolbar was visible, zooming produced
+unexpected graphical behaviour.
 
-### Command Executed
+### Investigation
 
-    python -m unittest discover -s tests -p "test_*.py" -v
+- Reviewed the chart embedding implementation.
+- Examined the scrollable graphical container.
+- Investigated the Matplotlib navigation toolbar.
+- Conducted a separate chart navigation diagnostic.
+- Observed similar zooming behaviour in the diagnostic.
 
-### Final Automated Test Results
+The exact underlying cause was not conclusively
+established.
 
-| Test Category | Passed | Failed |
-|---|---:|---:|
-| Statistical analysis | 18 | 0 |
-| CSV integration | 15 | 0 |
-| Dashboard security | 15 | 0 |
-| Data loader validation | 37 | 0 |
-| Data quality analysis | 8 | 0 |
-| Total | 93 | 0 |
+### Solution Implemented
 
-### Final Test Execution Summary
+The original navigation toolbar was replaced with
+controlled chart navigation functionality.
+
+The revised implementation included:
+
+- Zoom In.
+- Zoom Out.
+- Reset View.
+- Save Chart.
+- Current zoom percentage.
+- Minimum zoom boundary.
+- Maximum zoom boundary.
+
+The implementation uses centred axis scaling.
+
+### Supported Zoom Levels
+
+| Level | Approximate Zoom |
+|---|---:|
+| Default | 100% |
+| Level 1 | 125% |
+| Level 2 | 156% |
+| Level 3 | 195% |
+| Level 4 | 244% |
+| Level 5 | 305% |
+
+### Technical Considerations
+
+The revised implementation provides predictable
+zoom boundaries but does not reproduce unrestricted
+rectangular zooming or chart panning.
+
+Temporary diagnostic scripts and source backups
+were retained locally during development.
+
+### Outcome
+
+The chart navigation implementation was revised.
+
+Subsequent automated regression testing passed.
+
+Complete manual verification of the revised controls
+and chart image export remains outstanding.
+
+---
+
+## Entry 15 – Regression Testing Following Chart Improvements
+
+**Date:** Saturday, 5 December 2026
+**Development Stage:** Regression testing
+
+### Activities
+
+- Executed the complete automated testing suite.
+- Reviewed statistical analysis tests.
+- Reviewed data loading tests.
+- Reviewed CSV integration tests.
+- Reviewed data quality tests.
+- Reviewed dashboard security helper tests.
+
+### Command
+
+```bash
+python -m unittest discover -s tests -p "test_*.py" -v
+```
+
+### Results
 
 | Metric | Result |
 |---|---|
-| Total tests executed | 93 |
-| Successful tests | 93 |
-| Failed tests | 0 |
-| Errors | 0 |
+| Tests executed | 93 |
+| Tests passed | 93 |
+| Tests failed | 0 |
+| Execution time | 0.058 seconds |
 | Success rate | 100% |
-| Execution time | 0.060 seconds |
-| Final result | OK |
 
-### Terminal Output
+### Recorded Terminal Output
 
-    ----------------------------------------------------------------------
-    Ran 93 tests in 0.060s
+```text
+Ran 93 tests in 0.058s
 
-    OK
-
-### Testing Areas Verified
-
-- Patient age statistics.
-- Healthcare billing statistics.
-- Medical condition frequencies.
-- Patient search functionality.
-- Length of stay calculations.
-- Billing per day calculations.
-- Monthly admission calculations.
-- CSV integration.
-- Missing and additional CSV fields.
-- Invalid date handling.
-- Numerical boundary validation.
-- Data quality warnings.
-- Statistical outlier detection.
-- Spreadsheet formula injection mitigation.
-- Original dataset overwrite protection.
+OK
+```
 
 ### Outcome
 
-All 93 automated tests completed successfully.
+All existing automated tests passed following the
+chart navigation modifications.
 
-No failures or errors were reported during the
-final regression test execution.
-
-### Learning and Reflection
-
-Regression testing provides evidence that existing
-tested functionality continues to work following
-software modifications.
-
-The successful test execution demonstrates that
-the tested application components satisfy the
-expected test conditions.
-
-However, automated testing does not independently
-verify every possible graphical interface interaction
-or guarantee that the software contains no defects.
+The tests do not directly verify every graphical
+chart navigation interaction.
 
 ---
 
-## Entry 14 — Friday, 4 December 2026
+## Entry 16 – Updated Static Security Analysis
 
-### Activity
+**Date:** Saturday, 5 December 2026
+**Development Stage:** Security regression testing
 
-Manual graphical interface verification.
+### Activities
 
-### Objective
+- Repeated static security analysis.
+- Scanned the updated application modules.
+- Reviewed the security analysis results.
+- Regenerated security_report.txt.
 
-To complement automated testing by reviewing
-the dashboard's graphical interface, interactive
-features and general usability.
+### Command
 
-### Application Launch Command
+```bash
+python -m bandit dashboard.py analysis.py data_loader.py -f txt -o security_report.txt
+```
 
-    python dashboard.py
+### Results
 
-### Manual Verification Checklist
-
-The following areas were included in the
-manual verification checklist:
-
-| ID | Verification Area |
+| Metric | Result |
 |---|---|
-| MT01 | Overview record count |
-| MT02 | Statistical summary cards |
-| MT03 | Patient name searching |
-| MT04 | Doctor name searching |
-| MT05 | Individual category filters |
-| MT06 | Combined filtering |
-| MT07 | Reset Filters functionality |
-| MT08 | Individual patient record details |
-| MT09 | Horizontal and vertical scrollbars |
-| MT10 | Four analytical charts |
-| MT11 | Interactive analytics filtering |
-| MT12 | Chart navigation and zoom |
-| MT13 | Data quality warnings |
-| MT14 | CSV export functionality |
-| MT15 | Original dataset overwrite protection |
-| MT16 | Application closure |
+| Scan timestamp | 2026-12-05 22:06:34 UTC |
+| Lines scanned | 2,290 |
+| Lines skipped | 0 |
+| Files skipped | 0 |
+| High-severity issues | 0 |
+| Medium-severity issues | 0 |
+| Low-severity issues | 0 |
+
+### Recorded Output
+
+```text
+No issues identified.
+```
 
 ### Outcome
 
-The manual dashboard verification checklist
-was completed.
+The updated application modules produced no reported
+Bandit security findings.
 
-Individual observed results and screenshots
-should be retained as supporting evidence.
-
-### Learning and Reflection
-
-Manual testing complements automated testing
-by examining graphical interface behaviour
-and interactive functionality.
-
-An application may produce correct statistical
-results while still having usability problems.
-
-Reviewing both functional behaviour and usability
-provides a more comprehensive approach to
-software evaluation.
+The scan results do not establish that every possible
+security vulnerability has been eliminated.
 
 ---
 
-## Version Control Statement
+## Entry 17 – Data Quality Verification
 
-Initial development was undertaken locally in PyCharm
-before the project was uploaded to GitHub.
+**Date:** Saturday, 5 December 2026
+**Development Stage:** Advanced feature testing
 
-This development diary retrospectively documents
-earlier development activities.
+### Activities
 
-GitHub commit dates represent the actual dates
-on which commits are made.
+- Opened the Data Quality section.
+- Reviewed the quality summary indicators.
+- Examined the flagged negative billing record.
+- Inspected the detailed patient information.
+- Reviewed the calculated IQR boundaries.
 
-Historical commits have not been fabricated
-or backdated.
+### Results
 
-The dates and activities recorded in Entries 01–04
-are retrospective and require confirmation against
-the original development records.
+| Quality Category | Records |
+|---|---:|
+| Negative billing | 1 |
+| Invalid hospital stay | 0 |
+| Zero-day hospital stay | 0 |
+| Billing outliers | 0 |
 
-The repository is maintained using Git and GitHub
-to support organised source code management.
+### IQR Results
 
----
+| Metric | Result |
+|---|---:|
+| Lower boundary | -£23,914.29 |
+| Upper boundary | £73,042.09 |
 
-## Ethical Considerations
+The flagged record contained a billing amount of
+-£502.51 and a hospital stay of 18 days.
 
-HealthScope uses synthetic healthcare information
-for educational purposes.
+### Technical Considerations
 
-The application is not intended to provide medical
-diagnoses, treatment recommendations or clinical
-decision-making support.
+The negative billing record was retained rather than
+deleted or automatically corrected.
 
-Identified statistical outliers should not be
-interpreted as confirmed medical or financial errors.
+Potential data quality issues require appropriate
+contextual investigation.
 
-Real patient information must not be uploaded to
-repositories without appropriate authorisation.
+### Outcome
 
-The healthcare dataset has been excluded from
-the GitHub repository as a precaution until
-distribution permission is confirmed.
-
-Exported healthcare information should be handled
-responsibly and securely.
-
-Data integrity is supported through validation,
-defensive programming and original dataset
-overwrite protection.
+The data quality monitoring interface successfully
+identified and displayed the recorded negative
+billing issue.
 
 ---
 
-## Final Technical Summary
+## Entry 18 – CSV Export Testing
 
-| Metric | Recorded Result |
-|---|---|
-| Healthcare records processed | 499 |
-| Valid healthcare records | 499 |
-| Rejected healthcare records | 0 |
-| Data validation success rate | 100% |
-| Dataset fields | 15 |
-| Dashboard sections | 4 |
-| Interactive charts | 4 |
-| Automated test categories | 5 |
-| Automated tests | 93 |
-| Successful automated tests | 93 |
-| Failed automated tests | 0 |
-| Final regression execution time | 0.060 seconds |
-| Manual checklist items | 16 |
-| Bandit lines scanned | 2,124 |
-| Bandit low severity findings | 0 |
-| Bandit medium severity findings | 0 |
-| Bandit high severity findings | 0 |
-| GitHub repository | Private |
+**Date:** Saturday, 5 December 2026
+**Development Stage:** Integration and functional testing
+
+### Activities
+
+- Applied multiple patient filters.
+- Exported filtered patient records.
+- Opened the generated CSV in spreadsheet software.
+- Inspected exported record numbering.
+- Reviewed exported column headings.
+- Repeated export using a single medical condition
+  filter.
+
+### Observed Results
+
+| Export Scenario | Records Observed |
+|---|---:|
+| Diabetes and Emergency | 23 |
+| Diabetes only | 91 |
+
+### Observations
+
+The exported CSV files displayed sequential record
+numbers and structured healthcare fields.
+
+The visible exported records matched the selected
+medical condition and admission type filters.
+
+Some date values appeared as hash characters in the
+spreadsheet because of the available column width.
+
+### Outstanding Verification
+
+Independent terminal-based verification of the
+exported record count and complete column contents
+remains outstanding.
+
+### Outcome
+
+CSV export functionality was visually demonstrated
+using single and combined filtering scenarios.
+
+---
+
+## Entry 19 – Original Dataset Integrity Testing
+
+**Date:** Saturday, 5 December 2026
+**Development Stage:** Data protection testing
+
+### Activities
+
+- Created a backup of the original healthcare dataset.
+- Generated a SHA-256 hash of the original file.
+- Conducted a manual dataset overwrite protection test.
+- Compared the original dataset against its backup.
+
+### Backup Command
+
+```powershell
+Copy-Item .\healthcare_dataset.csv .\healthcare_dataset.csv.bak
+```
+
+### Integrity Verification Command
+
+```powershell
+(Get-FileHash .\healthcare_dataset.csv).Hash -eq (Get-FileHash .\healthcare_dataset.csv.bak).Hash
+```
+
+### Recorded Result
+
+```text
+True
+```
+
+### Observations
+
+The original dataset remained identical to its backup.
+
+However, the expected graphical overwrite protection
+warning was not observed during the manual test.
+
+### Outcome
+
+The dataset integrity comparison passed.
+
+The complete graphical overwrite protection scenario
+requires further verification because the expected
+warning behaviour was not confirmed.
+
+---
+
+## Entry 20 – Documentation Review and Final Preparation
+
+**Date:** Sunday, 6 December 2026
+**Development Stage:** Documentation and submission preparation
+
+### Activities
+
+- Reviewed the latest development progress.
+- Consolidated automated testing results.
+- Reviewed the updated security analysis results.
+- Documented the chart navigation implementation.
+- Recorded manual testing observations.
+- Identified outstanding verification activities.
+- Prepared updated README documentation.
+- Prepared updated development log documentation.
+- Planned the next GitHub update.
+
+### Technical Decisions
+
+Testing results were documented according to the
+available evidence.
+
+Partially verified functionality was not classified
+as fully tested.
+
+The original dataset, temporary diagnostic scripts
+and backup files were designated for exclusion from
+the final GitHub update.
+
+### Outcome
+
+Updated documentation was prepared for local saving
+and the next version control commit.
+
+The latest GitHub update has not yet been confirmed.
 
 ---
 
 ## Current Project Status
 
-| Activity | Status |
+| Component | Status |
 |---|---|
-| Data loading and validation | Implemented |
-| Statistical analysis | Implemented |
-| Intermediate statistical analysis | Implemented |
-| Interactive graphical dashboard | Implemented |
-| Patient searching and filtering | Implemented |
-| Interactive visualisations | Implemented |
-| Data quality monitoring | Implemented |
-| CSV export functionality | Implemented |
-| CSV export security measures | Implemented |
-| Automated testing | Completed |
-| Final regression testing | Completed — 93/93 passed |
-| Manual graphical interface testing | Checklist completed |
-| Static security analysis | Completed |
-| README documentation | Updated |
-| Dependency documentation | Uploaded |
-| Development diary | Updated locally |
-| GitHub repository creation | Completed |
-| GitHub project upload | Completed |
-| Repository verification | Completed at file-list level |
-| Latest documentation upload | Pending verification |
-| Lecturer repository access | Pending confirmation |
-| Dataset distribution permission | Pending confirmation |
+| Dataset loading | Completed |
+| Dataset validation | Completed |
+| Statistical analysis | Completed |
+| Patient searching | Implemented |
+| Interactive filtering | Implemented |
+| Graphical dashboard | Implemented |
+| Analytical charts | Implemented |
+| Revised chart navigation | Implemented; manual checks pending |
+| Data quality monitoring | Verified |
+| CSV export | Visually verified |
+| Dataset integrity | Verified |
+| Overwrite warning behaviour | Verification pending |
+| Automated testing | 93 tests passed |
+| Static security analysis | No issues identified |
+| README documentation | Updated version prepared |
+| Development log | Updated version prepared |
+| Latest GitHub update | Pending |
 | Assessment report | Pending |
-| Final assessment submission | Pending |
+| Final submission package | Pending |
 
----
+## Final Recorded Automated Testing Summary
 
-## Current Limitations
+| Metric | Result |
+|---|---:|
+| Total automated tests | 93 |
+| Passed | 93 |
+| Failed | 0 |
+| Success rate | 100% |
 
-- The application uses a local CSV dataset.
-- Real-time healthcare database integration is unavailable.
-- The application does not provide user authentication.
-- Statistical outliers require human interpretation.
-- Automated tests do not cover every possible
-  graphical interface interaction.
-- Static security analysis cannot identify every
-  possible security vulnerability.
-- Dataset distribution requires appropriate permission.
+Latest recorded execution date:
 
----
+Saturday, 5 December 2026.
 
-## Potential Future Improvements
+## Final Recorded Security Analysis Summary
 
-- Database integration.
-- Additional statistical visualisations.
-- Advanced reporting functionality.
-- Improved accessibility.
-- Additional graphical interface automation tests.
-- Role-based access controls for authorised users.
-- Enhanced audit logging.
-- Additional performance testing with larger datasets.
+| Metric | Result |
+|---|---:|
+| Lines scanned | 2,290 |
+| High-severity issues | 0 |
+| Medium-severity issues | 0 |
+| Low-severity issues | 0 |
 
----
+Latest recorded scan date:
 
-## Remaining Activities
+Saturday, 5 December 2026.
 
-- Upload and verify the latest development diary.
-- Verify the contents of the uploaded tests directory.
-- Confirm lecturer access to the private GitHub repository.
-- Confirm healthcare dataset distribution permission.
-- Confirm retrospective development dates.
-- Complete the assessment report.
-- Review the assessment marking criteria.
-- Organise screenshots and supporting evidence.
-- Prepare the final assessment submission files.
-- Submit the assessment before the deadline.
+## Outstanding Activities
 
-Further development diary entries will be added
-when these activities have actually been completed.
+- Confirm revised chart navigation behaviour.
+- Verify chart PNG export.
+- Complete outstanding manual filtering checks.
+- Independently verify CSV export contents.
+- Investigate the overwrite protection warning.
+- Confirm application closure behaviour.
+- Save updated project documentation.
+- Commit and push the latest project changes.
+- Prepare the assessment report.
+- Organise testing evidence.
+- Prepare the final submission package.
+- Verify submission requirements.
 
----
+## Development Reflection
 
-## Overall Development Reflection
+The development of HealthScope involved applying
+fundamental programming principles to a practical
+healthcare data analysis problem.
 
-The HealthScope project brings together several
-important aspects of software development,
-including data processing, statistical analysis,
-graphical interface development, software testing,
-security and version control.
+The project progressed from initial dataset exploration
+and statistical calculations to a modular desktop
+application containing interactive visualisations,
+advanced filtering and data quality monitoring.
 
-The development process demonstrates the importance
-of breaking a complex application into smaller,
-manageable and reusable components.
+Automated testing supported the identification and
+evaluation of potential software problems.
 
-Separating data loading, statistical analysis and
-graphical interface functionality improves
-maintainability and supports independent testing.
+Manual testing also demonstrated the importance of
+evaluating graphical functionality separately from
+automated analytical and validation tests.
 
-The development of automated tests provides
-a systematic approach to verifying software
-behaviour and identifying potential problems.
+The chart navigation investigation highlighted how
+unexpected interface behaviour can require alternative
+implementation approaches.
 
-Static security analysis and defensive programming
-provide additional support for responsible
-software development.
+Defensive programming, dataset preservation and
+transparent reporting were important considerations
+throughout development.
 
-Manual verification complements automated testing
-by reviewing interactive functionality and usability.
+Further improvements could include database integration,
+enhanced access controls, more comprehensive graphical
+testing and improved support for larger datasets.
 
-Git and GitHub provide an organised approach to
-managing source code and maintaining a record
-of project changes.
-
-The final regression test execution completed
-successfully, with all 93 automated tests passing.
-
-The project has now progressed to the final
-assessment report and submission preparation stage.
-
----
-
-HealthScope — Interactive Healthcare Dashboard
+## Author
 
 Saimon Bhuiyan
 
-CPS4003 — Programming Principles and Techniques
-
 BSc (Hons) Computer Science
 
-St Mary's University, London
+St Mary's University, Twickenham, London
 
-Academic Year: 2026
+CPS4003 – Programming Principles and Techniques
 
-Developed for educational and academic purposes.
+Last documentation update prepared:
+Sunday, 6 December 2026.
