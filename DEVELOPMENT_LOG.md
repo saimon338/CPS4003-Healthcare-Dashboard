@@ -4,10 +4,12 @@
 
 | Information | Details |
 |---|---|
-| Student | Saimon Bhuiyan |
+| Student Name | Saimon Bhuiyan |
+| Student ID (RegNum) | 2515865 |
 | University | St Mary's University, Twickenham |
 | Programme | BSc (Hons) Computer Science |
-| Module | CPS4003 – Programming Principles and Techniques |
+| Module Code | CPS4003 |
+| Module Title | Programming Principles and Techniques |
 | Assessment | Assessment 2 |
 | Project | HealthScope – Healthcare Analytics Dashboard |
 | Programming Language | Python 3.12.10 |
@@ -31,8 +33,10 @@ confirmed, the date is identified as approximate.
 
 ## Entry 01 – Initial Project Planning and Dataset Exploration
 
-**Retrospective date:** Thursday, 19 November 2026
-**Date status:** Approximate
+**Retrospective Date:** Thursday, 19 November 2026
+
+**Date Status:** Approximate
+
 **Development Stage:** Planning and requirements analysis
 
 ### Activities
@@ -61,8 +65,10 @@ objectives.
 
 ## Entry 02 – Statistical Analysis and Data Quality Planning
 
-**Retrospective date:** Saturday, 21 November 2026
-**Date status:** Approximate
+**Retrospective Date:** Saturday, 21 November 2026
+
+**Date Status:** Approximate
+
 **Development Stage:** Analytical functionality
 
 ### Activities
@@ -91,7 +97,10 @@ of the application.
 
 ## Entry 03 – Dataset Validation and Graphical Interface
 
-**Date:** Thursday, 26 November 2026
+**Retrospective Date:** Thursday, 26 November 2026
+
+**Date Status:** Approximate
+
 **Development Stage:** Core implementation
 
 ### Activities
@@ -129,8 +138,10 @@ of processing and presenting healthcare records.
 
 ## Entry 04 – Automated Testing and Reliability Improvements
 
-**Retrospective date:** Wednesday, 2 December 2026
-**Date status:** Approximate
+**Retrospective Date:** Wednesday, 2 December 2026
+
+**Date Status:** Approximate
+
 **Development Stage:** Software testing
 
 ### Activities
@@ -159,6 +170,7 @@ the reliability of the application's core functionality.
 ## Entry 05 – CSV Integration Testing
 
 **Date:** Thursday, 3 December 2026
+
 **Development Stage:** Integration testing
 
 ### Activities
@@ -193,6 +205,7 @@ functionality.
 ## Entry 06 – Graphical Interface Improvements
 
 **Date:** Thursday, 3 December 2026
+
 **Development Stage:** Interface development
 
 ### Activities
@@ -232,6 +245,7 @@ information.
 ## Entry 07 – Interactive Analytics and Advanced Features
 
 **Date:** Thursday, 3 December 2026
+
 **Development Stage:** Advanced functionality
 
 ### Activities
@@ -264,6 +278,7 @@ advanced data quality monitoring.
 ## Entry 08 – Defensive Programming and Export Security
 
 **Date:** Thursday, 3 December 2026
+
 **Development Stage:** Security and code quality
 
 ### Activities
@@ -295,6 +310,7 @@ associated with CSV export.
 ## Entry 09 – Expanded Automated Regression Testing
 
 **Date:** Thursday, 3 December 2026
+
 **Development Stage:** Regression testing
 
 ### Activities
@@ -330,6 +346,7 @@ the latest modifications.
 ## Entry 10 – Static Security Analysis
 
 **Date:** Thursday, 3 December 2026
+
 **Development Stage:** Security evaluation
 
 ### Activities
@@ -367,6 +384,7 @@ rather than a guarantee of complete software security.
 ## Entry 11 – Documentation and GitHub Deployment
 
 **Date:** Thursday, 3 December 2026
+
 **Development Stage:** Documentation and version control
 
 ### Activities
@@ -406,6 +424,7 @@ https://github.com/saimon338/CPS4003-Healthcare-Dashboard
 ## Entry 12 – Manual Dashboard Testing
 
 **Date:** Saturday, 5 December 2026
+
 **Development Stage:** Functional testing
 
 ### Activities
@@ -460,6 +479,7 @@ some filtering scenarios.
 ## Entry 13 – Interactive Chart Testing
 
 **Date:** Saturday, 5 December 2026
+
 **Development Stage:** Visualisation testing
 
 ### Activities
@@ -503,6 +523,7 @@ functionally demonstrated.
 ## Entry 14 – Chart Navigation Problem and Implementation Revision
 
 **Date:** Saturday, 5 December 2026
+
 **Development Stage:** Problem investigation and refinement
 
 ### Problem Identified
@@ -576,6 +597,7 @@ and chart image export remains outstanding.
 ## Entry 15 – Regression Testing Following Chart Improvements
 
 **Date:** Saturday, 5 December 2026
+
 **Development Stage:** Regression testing
 
 ### Activities
@@ -624,6 +646,7 @@ chart navigation interaction.
 ## Entry 16 – Updated Static Security Analysis
 
 **Date:** Saturday, 5 December 2026
+
 **Development Stage:** Security regression testing
 
 ### Activities
@@ -670,6 +693,7 @@ security vulnerability has been eliminated.
 ## Entry 17 – Data Quality Verification
 
 **Date:** Saturday, 5 December 2026
+
 **Development Stage:** Advanced feature testing
 
 ### Activities
@@ -718,6 +742,7 @@ billing issue.
 ## Entry 18 – CSV Export Testing
 
 **Date:** Saturday, 5 December 2026
+
 **Development Stage:** Integration and functional testing
 
 ### Activities
@@ -764,6 +789,7 @@ using single and combined filtering scenarios.
 ## Entry 19 – Original Dataset Integrity Testing
 
 **Date:** Saturday, 5 December 2026
+
 **Development Stage:** Data protection testing
 
 ### Activities
@@ -811,6 +837,7 @@ warning behaviour was not confirmed.
 ## Entry 20 – Documentation Review and Final Preparation
 
 **Date:** Sunday, 6 December 2026
+
 **Development Stage:** Documentation and submission preparation
 
 ### Activities
@@ -821,9 +848,9 @@ warning behaviour was not confirmed.
 - Documented the chart navigation implementation.
 - Recorded manual testing observations.
 - Identified outstanding verification activities.
-- Prepared updated README documentation.
-- Prepared updated development log documentation.
-- Planned the next GitHub update.
+- Updated README documentation.
+- Updated development log documentation.
+- Prepared the next GitHub update.
 
 ### Technical Decisions
 
@@ -835,14 +862,115 @@ as fully tested.
 
 The original dataset, temporary diagnostic scripts
 and backup files were designated for exclusion from
-the final GitHub update.
+the GitHub update.
 
 ### Outcome
 
-Updated documentation was prepared for local saving
-and the next version control commit.
+Updated documentation was saved locally and prepared
+for the next version control commit.
 
-The latest GitHub update has not yet been confirmed.
+---
+
+## Entry 21 – GitHub Repository Update and Verification
+
+**Date:** Sunday, 6 December 2026
+
+**Development Stage:** Version control and deployment
+
+### Activities
+
+- Reviewed the local Git repository status.
+- Inspected the previous Git commit.
+- Identified four modified project files.
+- Staged the updated project files.
+- Created a new Git commit.
+- Pushed the changes to the main branch.
+- Opened the GitHub repository.
+- Verified the updated files.
+- Confirmed the latest commit and repository history.
+
+### Files Updated
+
+- dashboard.py
+- security_report.txt
+- README.md
+- DEVELOPMENT_LOG.md
+
+### Git Commands
+
+```bash
+git status
+git add DEVELOPMENT_LOG.md README.md dashboard.py security_report.txt
+git diff --cached --stat
+git commit -m "Improve chart navigation and update testing, security and development documentation"
+git push origin main
+```
+
+### Verified GitHub Results
+
+| Metric | Result |
+|---|---|
+| Branch | main |
+| Latest verified commit | 17d2e66 |
+| Total commits at verification | 7 |
+| Updated files | 4 |
+| Upload status | Successful |
+
+### Repository
+
+https://github.com/saimon338/CPS4003-Healthcare-Dashboard
+
+### Outcome
+
+The updated dashboard implementation, security report
+and project documentation were successfully uploaded
+to GitHub.
+
+The repository listing confirmed the presence of all
+four updated files.
+
+The original healthcare dataset and temporary backup
+files were absent from the visible repository listing.
+
+---
+
+## Entry 22 – Student Identification and Documentation Refinement
+
+**Date:** Sunday, 6 December 2026
+
+**Development Stage:** Academic documentation
+
+### Activities
+
+- Reviewed the project identification information.
+- Prepared the student ID update for README.md.
+- Prepared the student ID update for DEVELOPMENT_LOG.md.
+- Standardised the student identification format.
+- Prepared documentation for a further GitHub commit.
+
+### Student Identification
+
+| Information | Details |
+|---|---|
+| Student Name | Saimon Bhuiyan |
+| Student ID (RegNum) | 2515865 |
+| Module Code | CPS4003 |
+| Assessment | Assessment 2 |
+
+### Technical Considerations
+
+The student identification information is intended
+for academic project identification.
+
+Repository access should remain restricted to
+authorised individuals.
+
+### Outcome
+
+Updated documentation containing the student
+identification information was prepared.
+
+The subsequent GitHub commit remains to be verified.
 
 ---
 
@@ -866,7 +994,8 @@ The latest GitHub update has not yet been confirmed.
 | Static security analysis | No issues identified |
 | README documentation | Updated version prepared |
 | Development log | Updated version prepared |
-| Latest GitHub update | Pending |
+| Software GitHub update | Verified |
+| Student ID documentation update | Prepared |
 | Assessment report | Pending |
 | Final submission package | Pending |
 
@@ -878,6 +1007,7 @@ The latest GitHub update has not yet been confirmed.
 | Passed | 93 |
 | Failed | 0 |
 | Success rate | 100% |
+| Execution time | 0.058 seconds |
 
 Latest recorded execution date:
 
@@ -896,6 +1026,27 @@ Latest recorded scan date:
 
 Saturday, 5 December 2026.
 
+## Manual Testing Summary
+
+| Test ID | Functionality | Status |
+|---|---|---|
+| MT01 | Application launch | Passed |
+| MT02 | Overview statistics | Passed |
+| MT03 | Patient searching | Partially verified |
+| MT04 | Doctor searching | Passed |
+| MT05 | Individual filtering | Partially verified |
+| MT06 | Combined filtering | Partially verified |
+| MT07 | Filter reset | Passed |
+| MT08 | Patient details | Passed |
+| MT09 | Table scrolling | Passed |
+| MT10 | Chart rendering | Visually verified |
+| MT11 | Interactive analytics filtering | Functionally verified |
+| MT12 | Revised chart navigation | Verification pending |
+| MT13 | Data quality monitoring | Passed |
+| MT14 | CSV export | Visually verified |
+| MT15 | Dataset overwrite protection | Partially verified |
+| MT16 | Application closure | Confirmation pending |
+
 ## Outstanding Activities
 
 - Confirm revised chart navigation behaviour.
@@ -904,8 +1055,8 @@ Saturday, 5 December 2026.
 - Independently verify CSV export contents.
 - Investigate the overwrite protection warning.
 - Confirm application closure behaviour.
-- Save updated project documentation.
-- Commit and push the latest project changes.
+- Save the updated student identification documentation.
+- Commit and push the documentation changes.
 - Prepare the assessment report.
 - Organise testing evidence.
 - Prepare the final submission package.
@@ -937,19 +1088,26 @@ Defensive programming, dataset preservation and
 transparent reporting were important considerations
 throughout development.
 
+Version control provided a structured approach to
+maintaining development history and recording
+significant project improvements.
+
 Further improvements could include database integration,
 enhanced access controls, more comprehensive graphical
 testing and improved support for larger datasets.
 
 ## Author
 
-Saimon Bhuiyan
+**Student Name:** Saimon Bhuiyan
 
-BSc (Hons) Computer Science
+**Student ID (RegNum):** 2515865
 
-St Mary's University, Twickenham, London
+**Programme:** BSc (Hons) Computer Science
 
-CPS4003 – Programming Principles and Techniques
+**University:** St Mary's University, Twickenham, London
 
-Last documentation update prepared:
-Sunday, 6 December 2026.
+**Module:** CPS4003 – Programming Principles and Techniques
+
+**Academic Year:** 2026
+
+**Last Documentation Update:** Sunday, 6 December 2026

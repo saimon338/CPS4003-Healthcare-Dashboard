@@ -4,15 +4,17 @@
 
 | Information | Details |
 |---|---|
-| Student | Saimon Bhuiyan |
+| Student Name | Saimon Bhuiyan |
+| Student ID (RegNum) | 2515865 |
 | University | St Mary's University, Twickenham |
 | Programme | BSc (Hons) Computer Science |
-| Module | CPS4003 – Programming Principles and Techniques |
+| Module Code | CPS4003 |
+| Module Title | Programming Principles and Techniques |
 | Assessment | Assessment 2 |
 | Project | HealthScope – Healthcare Analytics Dashboard |
 | Programming Language | Python 3.12.10 |
 | Development Environment | PyCharm |
-| Submission Deadline | 11 December 2026 |
+| Submission Deadline | Friday, 11 December 2026 |
 
 ## 2. Project Overview
 
@@ -215,6 +217,7 @@ CPS4003_Healthcare_Dashboard/
 ├── README.md
 ├── DEVELOPMENT_LOG.md
 ├── .gitignore
+├── .gitattributes
 │
 ├── healthcare_dataset.csv
 │
@@ -239,6 +242,8 @@ CPS4003_Healthcare_Dashboard/
 | README.md | Project documentation |
 | DEVELOPMENT_LOG.md | Development history and testing activities |
 | tests/ | Automated software testing |
+| .gitignore | Version control exclusions |
+| .gitattributes | Git file handling configuration |
 
 The healthcare dataset is maintained locally and excluded
 from the GitHub repository.
@@ -615,8 +620,25 @@ tests, project documentation and security analysis results.
 The original healthcare dataset and temporary development
 files are maintained outside version control.
 
-The latest local modifications are prepared for a further
-GitHub commit and push.
+### Verified GitHub Update
+
+| Information | Details |
+|---|---|
+| Date | Sunday, 6 December 2026 |
+| Branch | main |
+| Verified commit | 17d2e66 |
+| Total commits at verification | 7 |
+| Upload status | Successful |
+
+The verified update included:
+
+- dashboard.py
+- security_report.txt
+- README.md
+- DEVELOPMENT_LOG.md
+
+The student identification information was subsequently
+added to the project documentation.
 
 ## 18. Development Documentation
 
@@ -626,12 +648,16 @@ testing activities, identified problems and improvements.
 
 ## 19. Author
 
-Saimon Bhuiyan
+**Student Name:** Saimon Bhuiyan
 
-BSc (Hons) Computer Science
+**Student ID (RegNum):** 2515865
 
-St Mary's University, Twickenham, London
+**Programme:** BSc (Hons) Computer Science
 
-CPS4003 – Programming Principles and Techniques
+**University:** St Mary's University, Twickenham, London
 
-2026
+**Module:** CPS4003 – Programming Principles and Techniques
+
+**Academic Year:** 2026
+
+**Last Documentation Update:** Sunday, 6 December 2026
